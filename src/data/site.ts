@@ -37,6 +37,12 @@ export const secondaryNav = [
   { href: '/history/', label: '历史', latin: 'HISTORY' },
 ];
 
+/** 第二版作者侧栏的开往 · 友链接力入口。 */
+export const travellings = {
+  label: '开往 · 友链接力',
+  href: 'https://www.travellings.cn/go.html',
+};
+
 export const socials = [
   { label: 'GitHub', href: 'https://github.com/Frees-Ling' },
   { label: 'X / Twitter', href: 'https://x.com/LingFrees23428' },

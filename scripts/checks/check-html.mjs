@@ -152,6 +152,22 @@ for (const slug of ['about', 'friends']) {
     violations.push(`${path}  应有一个可见的页面标题`);
   }
 }
+// 从 V2 恢复的真实友链及开往入口必须保留，不应重新引入外部图片请求。
+const friendsPage = htmlByPath.get(join('friends', 'index.html'))?.html ?? '';
+const friendsMain =
+  /<main\b[^>]*>([\s\S]*?)<\/main>/.exec(friendsPage)?.[1] ?? '';
+if (
+  !/<h1\b[^>]*\bid="friends"[^>]*>/.test(friendsMain) ||
+  !friendsMain.includes('href="https://wrye.dev/"') ||
+  !friendsMain.includes('Alan Ye') ||
+  !friendsMain.includes('href="https://www.travellings.cn/go.html"') ||
+  !homepage.includes('href="https://www.travellings.cn/go.html"') ||
+  /<img\b[^>]*(?:src|srcset)="https?:/i.test(friendsPage)
+) {
+  violations.push(
+    'friends/index.html  缺少 V2 友链入口、旧锚点或误用了外链图片',
+  );
+}
 for (let page = 2; page <= feedPages; page++) {
   if (
     /\bdata-first-visit(?:[\s=>])/.test(

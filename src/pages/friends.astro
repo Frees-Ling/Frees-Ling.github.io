@@ -1,12 +1,86 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import { Content } from '../content/friends.md';
+import { site, travellings } from '../data/site';
+import alanAvatar from '../assets/friend-alan.jpg';
+import travellingsLogo from '../assets/travellings-logo.png';
+
 const title = '朋友们';
+// V2 原友链：6f1cc10 中的 SiteCard。保留历史链接及简介；原链接仍转到 Alan Ye 的现站。
+const alan = {
+  name: 'Alan Ye',
+  href: 'https://wrye.dev/',
+  description: '一个可爱的人嘿嘿嘿',
+};
 ---
-<Layout title={title} description="Frees Blog 友链申请说明：网站名称、地址、一句话介绍与头像链接，以及留言板联系入口。">
-  <div class="container section prose">
-    <h1>{title}</h1>
-    <Content />
-    <h2>交换友链</h2><p>请在留言中留下网站名称、地址、一句话介绍和头像链接。我会亲自访问后再加入这里。</p><p>本站信息：<strong>Frees Blog</strong> · <a href="https://frees-ling.dev">https://frees-ling.dev</a></p><a class="button" href="/guestbook/">在留言板打个招呼</a>
+<Layout title={title} description="凛风的朋友与友链，附开往 · 友链接力的入口。">
+  <div class="container section friends">
+    <h1 id="friends" class="page-title">{title}</h1>
+    <div class="intro"><Content /></div>
+
+    <article class="friend-card">
+      <Image class="friend-avatar" src={alanAvatar} width={56} height={56} alt="" />
+      <div>
+        <h2>{alan.name}</h2>
+        <p>{alan.description}</p>
+      </div>
+      <a class="friend-site" href={alan.href} target="_blank" rel="noopener noreferrer" aria-label={`访问 ${alan.name} 的网站`}>
+        wrye.dev <span aria-hidden="true">↗</span>
+      </a>
+    </article>
+
+    <a class="travellings" href={travellings.href} target="_blank" rel="noopener noreferrer">
+      <span class="travellings-mark"><Image src={travellingsLogo} width={24} height={24} alt="" /></span>
+      {travellings.label} <span aria-hidden="true">↗</span>
+    </a>
+
+    <details class="friend-exchange">
+      <summary>交换友链</summary>
+      <p>欢迎在留言中留下网站名、网址、一句话介绍和头像链接。本站：<a href={site.url}>{site.name}</a>。</p>
+      <a href="/guestbook/">去留言板</a>
+    </details>
   </div>
 </Layout>
+
+<style>
+  .friends { overflow-wrap: anywhere; }
+  .intro, .friend-card p, .friend-exchange p { color: var(--ink-soft); }
+  .intro { margin-bottom: 20px; }
+  .friend-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    border-radius: var(--radius-large);
+    background: var(--btn-regular-bg);
+  }
+  .friend-avatar { border-radius: 50%; object-fit: cover; }
+  .friend-card h2 { margin: 0; font-size: 1.125rem; line-height: 1.4; }
+  .friend-card p { margin: 4px 0 0; font-size: 0.9375rem; }
+  .friend-site, .travellings {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent-text);
+    font-weight: 600;
+  }
+  .travellings { margin-top: 16px; }
+  .travellings-mark {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    border-radius: 8px;
+    background: var(--raw-slate-950);
+  }
+  .friend-exchange { margin-top: 16px; }
+  .friend-exchange summary { cursor: pointer; min-height: 44px; align-content: center; }
+  .friend-exchange a { color: var(--accent-text); }
+  @media (max-width: 640px) {
+    .friend-card { grid-template-columns: auto minmax(0, 1fr); gap: 8px 12px; }
+    .friend-site { grid-column: 2; justify-self: start; }
+  }
+</style>
