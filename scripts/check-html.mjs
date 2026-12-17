@@ -33,6 +33,9 @@ function walk(dir, out = []) {
 
 const files = walk(DIST);
 const violations = [];
+const siteUrl = 'https://frees-ling.dev';
+const htmlByPath = new Map();
+const articleDates = new Map();
 
 for (const file of files) {
   const html = readFileSync(file, 'utf8');
@@ -58,11 +61,7 @@ for (const file of files) {
   const canonical = /<link[^>]*rel="canonical"[^>]*href="([^"]+)"/.exec(
     html,
   )?.[1];
-  if (
-    !canonical ||
-    !canonical.startsWith('https://frees-ling.dev/') ||
-    /[?#]/.test(canonical)
-  ) {
+  if (!canonical?.startsWith(`${siteUrl}/`) || /[?#]/.test(canonical)) {
     violations.push(`${rel}  canonical 缺失、跨站或含查询串`);
   }
   if (!/<meta[^>]*name="description"[^>]*content="[^"\s][^"]*"/.test(html)) {
@@ -86,6 +85,9 @@ for (const file of files) {
     ) {
       violations.push(`${rel}  结构化数据与canonical不一致`);
     }
+    if (data?.['@type'] === 'BlogPosting' && canonical) {
+      articleDates.set(canonical, Date.parse(data.datePublished));
+    }
     if (
       rel.startsWith('blog/') &&
       rel !== 'blog/index.html' &&
@@ -98,9 +100,13 @@ for (const file of files) {
   } catch {
     violations.push(`${rel}  JSON-LD 无法解析`);
   }
+  const noindex = /<meta[^>]*name="robots"[^>]*content="noindex, follow"/.test(
+    html,
+  );
+  htmlByPath.set(rel, { html, canonical, noindex });
   if (
     ['search/index.html', '404.html', '404/index.html'].includes(rel) &&
-    !/<meta[^>]*name="robots"[^>]*content="noindex, follow"/.test(html)
+    !noindex
   ) {
     violations.push(`${rel}  搜索或错误页面必须noindex`);
   }
@@ -111,6 +117,101 @@ for (const file of files) {
       `${rel}  </html> 之后还有 ${trailing.length} 字符：${JSON.stringify(trailing.slice(0, 80))}`,
     );
   }
+}
+
+// 从真实的 v2 归档读取旧书签；不预设文章数量。每个旧路径必须指向
+// 一个实际构建的公开文章，且不能重复入索引或在关闭 JS 时断链。
+const archivedPosts = join(ROOT, 'public', 'history', 'v2', 'posts');
+for (const entry of readdirSync(archivedPosts, { withFileTypes: true })) {
+  if (!entry.isDirectory()) continue;
+  const slug = entry.name;
+  const path = join('posts', slug, 'index.html');
+  const page = htmlByPath.get(path);
+  const destination = `/blog/${slug}/`;
+  const fallback = /<a\b[^>]*\bid="legacy-article-target"[^>]*>/.exec(
+    page?.html ?? '',
+  )?.[0];
+  if (
+    !page?.noindex ||
+    page.canonical !== `${siteUrl}${destination}` ||
+    !articleDates.has(page.canonical) ||
+    !fallback?.includes(`href="${destination}"`)
+  ) {
+    violations.push(`${path}  旧文章入口缺失或未正确指向公开文章`);
+  }
+}
+
+if (!htmlByPath.get(join('Drive', 'index.html'))?.noindex) {
+  violations.push('Drive/index.html  旧文件管理地址必须保留说明页且 noindex');
+}
+for (const name of readdirSync(DIST).filter((file) =>
+  /^sitemap-\d+\.xml$/.test(file),
+)) {
+  const sitemap = readFileSync(join(DIST, name), 'utf8');
+  if (/<loc>https:\/\/frees-ling\.dev\/(?:posts|Drive)(?:\/|<)/.test(sitemap)) {
+    violations.push(`${name}  不应收录旧文章入口或文件管理说明`);
+  }
+}
+
+// v2 首页就是第一张列表，不另生成 /1/。每页八篇，末页例外。
+const pageSize = 8;
+const feedPages = Math.max(1, Math.ceil(articleDates.size / pageSize));
+const feedHref = (number) => (number === 1 ? '/' : `/${number}/`);
+const feedArticles = new Set();
+let previousDate = Number.POSITIVE_INFINITY;
+if (htmlByPath.has(join('1', 'index.html'))) {
+  violations.push('1/index.html  第一页只允许保留首页地址');
+}
+for (let number = 1; number <= feedPages; number++) {
+  const href = feedHref(number);
+  const path = number === 1 ? 'index.html' : join(String(number), 'index.html');
+  const page = htmlByPath.get(path);
+  if (page?.canonical !== `${siteUrl}${href}`) {
+    violations.push(`${path}  文章列表缺失或 canonical 不正确`);
+    continue;
+  }
+  const cards = [
+    ...page.html.matchAll(
+      /<article\b[^>]*>\s*<h2\b[^>]*>\s*<a\b[^>]*\bhref="([^"]+)"/g,
+    ),
+  ];
+  if (
+    cards.length !==
+    Math.min(pageSize, articleDates.size - (number - 1) * pageSize)
+  ) {
+    violations.push(`${path}  文章分页条目数量错误`);
+  }
+  for (const [, target] of cards) {
+    const date = articleDates.get(`${siteUrl}${target}`);
+    if (
+      !Number.isFinite(date) ||
+      date > previousDate ||
+      feedArticles.has(target)
+    ) {
+      violations.push(
+        `${path}  重复文章、非公开文章或发布时间顺序错误：${target}`,
+      );
+    }
+    previousDate = date;
+    feedArticles.add(target);
+  }
+  const nav =
+    /<nav\b[^>]*\bclass="pagination"[^>]*>([\s\S]*?)<\/nav>/.exec(
+      page.html,
+    )?.[1] ?? '';
+  const links = nav.match(/<a\b[^>]*>/g) ?? [];
+  for (const [rel, expected] of [
+    ['prev', number > 1 ? feedHref(number - 1) : undefined],
+    ['next', number < feedPages ? feedHref(number + 1) : undefined],
+  ]) {
+    const link = links.find((anchor) => anchor.includes(`rel="${rel}"`));
+    const actual = /\bhref="([^"]+)"/.exec(link ?? '')?.[1];
+    if (actual !== expected)
+      violations.push(`${path}  文章分页 ${rel} 链接错误`);
+  }
+}
+if (feedArticles.size !== articleDates.size) {
+  violations.push('分页列表没有覆盖全部公开文章');
 }
 
 if (violations.length) {

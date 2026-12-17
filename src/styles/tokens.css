@@ -51,15 +51,49 @@
 
   --raw-white: #ffffff;
 
-  /* ② 语义层 —— 组件只用这一层 */
-  --canvas: var(--raw-slate-900);
-  --canvas-deep: var(--raw-slate-950);
-  --surface: var(--raw-slate-800);
-  --surface-2: var(--raw-slate-700);
+  /* 唱片图案与历史快照边框的原始配色，独立于访客的主题色。 */
+  --disc-peach: #f8a789;
+  --disc-plum: #9c5c83;
+  --disc-teal: #123f4b;
+  --disc-edge: #07171d;
+  --disc-shadow: rgba(0, 0, 0, 0.35);
+  --disc-ring: rgba(255, 255, 255, 0.25);
+  --disc-rim: rgba(255, 255, 255, 0.26);
+  --snapshot-frame: rgba(8, 31, 38, 0.7);
+  --snapshot-divider: #d6d9db;
+  --snapshot-toolbar: #edf0f1;
+  --snapshot-close: #ff6d62;
+  --snapshot-hide: #f7bf45;
+  --snapshot-full: #5acb6b;
+  --snapshot-outline: #d8dcde;
+  --snapshot-text: #657176;
 
-  --ink: var(--raw-slate-200); /* 11.6 —— 正文 */
-  --ink-soft: #94a3b8; /* 6.9 —— 次要文字 */
-  --ink-faint: #475569; /* 仅装饰，勿用于文字 */
+  /* Frees-Blog V2：保留原版 hue=250 与随色相变化的 OKLCH 层级。
+     装饰用 primary，文字用对比度更高的 accent-text。 */
+  --hue: 250;
+  --page-width: 75rem;
+  --radius-large: 1rem;
+  --card-bg: oklch(0.23 0.015 var(--hue));
+  --btn-regular-bg: oklch(0.33 0.035 var(--hue));
+  --btn-regular-bg-hover: oklch(0.38 0.04 var(--hue));
+  --btn-plain-bg-hover: oklch(0.3 0.035 var(--hue));
+  --btn-regular-text: var(--accent-text);
+  --text-90: var(--ink);
+  --text-75: oklch(0.84 0.01 var(--hue));
+  --text-50: var(--ink-soft);
+  --hue-track: linear-gradient(
+    to right in oklch longer hue,
+    oklch(0.75 0.13 0),
+    oklch(0.75 0.13 360)
+  );
+
+  --canvas: oklch(0.16 0.014 var(--hue));
+  --canvas-deep: var(--canvas);
+  --surface: var(--card-bg);
+  --surface-2: var(--btn-regular-bg);
+  --ink: oklch(0.94 0.005 var(--hue));
+  --ink-soft: oklch(0.78 0.01 var(--hue));
+  --ink-faint: #475569;
 
   --line: rgba(226, 232, 240, 0.12);
   --line-strong: rgba(226, 232, 240, 0.24);
@@ -69,9 +103,9 @@
   --paper-ink: var(--raw-slate-900);
 
   /* 唯一强调色族 */
-  --primary: var(--raw-blue-500);
-  --primary-soft: rgba(59, 130, 246, 0.14);
-  --accent-text: var(--raw-blue-300); /* 9.8 */
+  --primary: oklch(0.75 0.14 var(--hue));
+  --primary-soft: var(--btn-regular-bg);
+  --accent-text: oklch(0.83 0.1 var(--hue));
   --on-primary: var(--raw-slate-950); /* 深色文字压在亮蓝上 5.1 */
 
   /* 兼容旧名：原先的第二个强调色已并入蓝色族。
@@ -81,7 +115,7 @@
   --signal: var(--primary);
   --signal-text: var(--accent-text);
   --on-signal: var(--on-primary);
-  --signal-hover: #5b9bff;
+  --signal-hover: oklch(0.8 0.12 var(--hue));
 
   --accent: var(--primary);
 
@@ -96,10 +130,10 @@
   --reading: 740px;
 
   /* 全局框架 —— 页面不再各自设置留白 */
-  --gutter: 48px;
+  --gutter: 32px;
   --gutter-mobile: 20px;
-  --header-h: 60px;
-  --section-y: clamp(56px, 8vw, 104px);
+  --header-h: 4.5rem;
+  --section-y: 32px;
 
   /* 字体分工：中文优先。
      界面、标题、正文共用一套无衬线栈 —— 上一版用 Georgia 衬线做标题，
@@ -124,14 +158,18 @@
  * 结果在浅底上对比度低至 1.16（几乎不可见），axe-core 实测报出 37 处失败。
  */
 :root[data-theme='light'] {
-  --canvas: var(--raw-slate-50);
-  --canvas-deep: #eef2f7;
-  --surface: var(--raw-white);
-  --surface-2: var(--raw-slate-100);
-
-  --ink: var(--raw-slate-800); /* 14.0 */
-  --ink-soft: var(--raw-slate-500); /* 4.56 */
-  --ink-faint: var(--raw-slate-300); /* 仅装饰 */
+  --card-bg: var(--raw-white);
+  --canvas: oklch(0.95 0.01 var(--hue));
+  --canvas-deep: var(--canvas);
+  --surface: var(--card-bg);
+  --surface-2: var(--btn-regular-bg);
+  --btn-regular-bg: oklch(0.95 0.025 var(--hue));
+  --btn-regular-bg-hover: oklch(0.9 0.05 var(--hue));
+  --btn-plain-bg-hover: var(--btn-regular-bg);
+  --text-75: oklch(0.34 0.01 var(--hue));
+  --ink: oklch(0.22 0.005 var(--hue));
+  --ink-soft: oklch(0.45 0.01 var(--hue));
+  --ink-faint: var(--raw-slate-300);
 
   --line: var(--raw-slate-200);
   --line-strong: var(--raw-slate-300);
@@ -140,15 +178,15 @@
   --paper: var(--raw-slate-800);
   --paper-ink: var(--raw-slate-100);
 
-  --primary: var(--raw-blue-600);
-  --primary-soft: var(--raw-blue-50);
-  --accent-text: var(--raw-blue-700); /* 6.4 */
-  --on-primary: var(--raw-white); /* 白字压在 600 上 5.2 */
+  --primary: oklch(0.7 0.14 var(--hue));
+  --primary-soft: var(--btn-regular-bg);
+  --accent-text: oklch(0.4 0.1 var(--hue));
+  --on-primary: var(--raw-slate-950);
 
   --signal: var(--primary);
   --signal-text: var(--accent-text);
   --on-signal: var(--on-primary);
-  --signal-hover: #1e5ae0;
+  --signal-hover: oklch(0.78 0.12 var(--hue));
 
   --accent: var(--primary);
 

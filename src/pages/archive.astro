@@ -1,24 +1,89 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import PostList from '../components/PostList.astro';
 import { getAllPosts } from '../utils/posts-query';
+import { postHref, normalizeCategory, normalizeTags, type Post } from '../utils/posts';
 
-const posts = await getAllPosts();
+const years = new Map<number, Post[]>();
+for (const post of await getAllPosts()) {
+  const year = post.data.published.getUTCFullYear();
+  if (!years.has(year)) years.set(year, []);
+  years.get(year)?.push(post);
+}
 ---
 <Layout title="文章归档" description="按年份回看的全部文章归档。">
-  <header class="page-hero container">
-    <p class="eyebrow">归档 · {posts.length} 篇</p>
-    <h1 class="page-title">时间把文章<br />排列成另一种故事。</h1>
-    <p class="lede">沿着年份回看，能看到兴趣怎样转弯，问题又怎样慢慢变得具体。</p>
-  </header>
-  <!-- 归档的契约是纯时间顺序：这里**不**按 substance 重排，
-       短记录留在它本来的位置，只在行内标注 —— 打乱年份会让归档失去意义。 -->
-  <section class="container archive">
-    <PostList posts={posts} variant="row" groupBy="year" />
-  </section>
+  <div class="container archive">
+    <h1>归档</h1>
+    <p hidden class="filter"><span role="status"></span> · <a href="/archive/">查看全部</a></p>
+    {Array.from(years, ([year, posts]) => (
+      <section>
+        <h2><b>{year}</b><i aria-hidden="true"></i><span>{posts.length} 篇文章</span></h2>
+        {posts.map((post) => (
+          <a class="entry" href={postHref(post)}
+             data-tags={JSON.stringify([...post.data.tags, ...normalizeTags(post.data.tags)])}
+             data-category={post.data.category} data-group={normalizeCategory(post.data.category)}>
+            <time datetime={post.data.published.toISOString()}>{post.data.published.toISOString().slice(5,10)}</time>
+            <i aria-hidden="true"></i>
+            <span>{post.data.title}</span>
+            <small>{normalizeTags(post.data.tags).map((tag) => '#' + tag).join(' ')}</small>
+          </a>
+        ))}
+      </section>
+    ))}
+  </div>
+  <Fragment slot="scripts">
+<script>
+  // 兼容第二版已被分享的分类和标签链接，默认无 JS 也能浏览完整归档。
+  const params = new URLSearchParams(location.search);
+  const tags = params.getAll('tag');
+  const categories = params.getAll('category');
+  const uncategorized = params.get('uncategorized');
+  if (tags.length || categories.length || uncategorized) {
+    let total = 0;
+    for (const group of document.querySelectorAll<HTMLElement>('.archive section')) {
+      let count = 0;
+      for (const entry of group.querySelectorAll<HTMLElement>('.entry')) {
+        const { tags: raw, category, group: normalized } = entry.dataset;
+        const values: string[] = JSON.parse(raw ?? '[]');
+        entry.hidden = Boolean(
+          (tags.length && !tags.some((tag) => values.includes(tag))) ||
+          (categories.length && !categories.some((name) => name === category || name === normalized)) ||
+          (uncategorized && category)
+        );
+        if (!entry.hidden) count++;
+      }
+      group.hidden = count === 0;
+      group.querySelector('h2 span')!.textContent = count + ' 篇文章';
+      total += count;
+    }
+    const filter = document.querySelector<HTMLElement>('.archive .filter')!;
+    filter.hidden = false;
+    filter.querySelector('span')!.textContent = '已筛选 · ' + total + ' 篇文章';
+  }
+</script>
+  </Fragment>
 </Layout>
 <style>
-  .archive {
-    padding-bottom: 120px;
+  .archive { padding-block: 24px; }
+  h1 { margin: 0; font-size: 1.5rem; }
+  h2, .entry:not([hidden]) {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 10% 10% minmax(0,1fr) auto;
+    min-height: 44px;
+    color: var(--text-50);
+  }
+  h2 { min-height: 60px; margin: 0; font-size: 1rem; font-weight: 400; }
+  b { color: var(--text-75); font-size: 1.5rem; }
+  b, time { text-align: right; }
+  i { width: 8px; height: 8px; margin: auto; border-radius: 50%; background: var(--line-strong); }
+  h2 i { width: 12px; height: 12px; background: transparent; border: 3px solid var(--primary); }
+  .entry { border-radius: 8px; text-decoration: none; font-size: 0.875rem; }
+  .entry:hover { background: var(--btn-plain-bg-hover); }
+  .entry:hover i { background: var(--primary); }
+  .entry span { color: var(--text-75); font-size: 1rem; padding-block: 4px; }
+  small { max-width: 14rem; font-size: 0.875rem; margin-left: 12px; text-align: right; }
+  @media (max-width: 900px) {
+    h2, .entry:not([hidden]) { grid-template-columns: 3.5rem 2rem minmax(0, 1fr); }
+    small { display: none; }
   }
 </style>

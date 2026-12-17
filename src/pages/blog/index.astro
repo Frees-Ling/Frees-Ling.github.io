@@ -64,14 +64,27 @@ const categories = [
         if (empty) empty.hidden = visible > 0;
       }
 
+      function selectCategory(button: HTMLButtonElement) {
+        for (const other of buttons) {
+          const active = other === button;
+          other.classList.toggle('active', active);
+          other.setAttribute('aria-pressed', String(active));
+        }
+        apply(button.dataset.category ?? '全部');
+      }
+
+      const requested = new URLSearchParams(location.search).get('category');
+      const selected = buttons.find((button) => button.dataset.category === requested);
+      if (selected) selectCategory(selected);
+
       for (const button of buttons) {
         button.addEventListener('click', () => {
-          for (const other of buttons) {
-            const active = other === button;
-            other.classList.toggle('active', active);
-            other.setAttribute('aria-pressed', String(active));
-          }
-          apply(button.dataset.category ?? '全部');
+          selectCategory(button);
+          const url = new URL(location.href);
+          const category = button.dataset.category;
+          if (category && category !== '全部') url.searchParams.set('category', category);
+          else url.searchParams.delete('category');
+          history.replaceState(history.state, '', url);
         });
       }
     </script>

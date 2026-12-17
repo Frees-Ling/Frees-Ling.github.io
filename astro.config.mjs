@@ -12,8 +12,13 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
-      filter: (page) =>
-        !['/search/', '/404/', '/404.html'].includes(new URL(page).pathname),
+      filter: (page) => {
+        const path = new URL(page).pathname;
+        return (
+          !['/search/', '/404/', '/404.html', '/Drive/'].includes(path) &&
+          !path.startsWith('/posts/')
+        );
+      },
     }),
   ],
 

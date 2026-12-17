@@ -54,10 +54,14 @@
 }
 .page-title {
   max-width: 900px;
-  font-size: clamp(48px, 8vw, 96px);
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: normal;
 }
 .section-title {
-  font-size: clamp(38px, 5vw, 64px);
+  font-size: clamp(22px, 2vw, 28px);
+  line-height: 1.35;
 }
 
 .section-header {
@@ -119,13 +123,13 @@
 }
 
 .page-hero {
-  padding: clamp(72px, 10vw, 132px) 0 clamp(52px, 7vw, 88px);
+  padding: 32px 0;
 }
 .page-hero .lede {
   max-width: 680px;
-  margin: 30px 0 0;
+  margin: 16px 0 0;
   color: var(--ink-soft);
-  font-size: clamp(18px, 2vw, 22px);
+  font-size: 1rem;
 }
 
 .tag-list {
@@ -171,7 +175,7 @@
     font-size: clamp(58px, 20vw, 92px);
   }
   .page-hero {
-    padding-top: 64px;
+    padding-top: 24px;
   }
 }
 

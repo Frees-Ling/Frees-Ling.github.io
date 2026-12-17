@@ -1,307 +1,190 @@
 ---
 import { nav, site } from '../data/site';
-
 const path = Astro.url.pathname;
 const isActive = (href: string) =>
-  href === '/' ? path === '/' : path.startsWith(href);
+  href === '/' ? path === '/' || /^\/\d+\/$/.test(path) : path.startsWith(href);
 ---
-
-<header class="masthead">
-  <div class="masthead-inner">
-    <a class="brand" href="/" title="返回首页">
-      <span class="brand-mark">F/L</span>
-      <span class="brand-name">{site.owner}</span>
+<header class="masthead" data-pagefind-ignore>
+  <a class="brand" href="/" title="返回首页">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-8 9 8v11h-6v-7H9v7H3Z"/></svg>
+    {site.owner}
+  </a>
+  <nav id="site-nav" class="nav site-nav" aria-label="主导航">
+    {nav.map((item) => (
+      <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+    ))}
+    <a href={`https://github.com/${site.repo.split('/')[0]}`} target="_blank" rel="noopener noreferrer">
+      GitHub<span aria-hidden="true">↗</span>
     </a>
-
-    <nav id="site-nav" class="nav" aria-label="主导航">
-      {
-        nav.map((item) => (
-          <a
-            href={item.href}
-            title={item.title}
-            aria-current={isActive(item.href) ? 'page' : undefined}
-          >
-            {item.label}
-          </a>
-        ))
-      }
-      <a
-        class="nav-external"
-        href={`https://github.com/${site.repo.split('/')[0]}`}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        GITHUB<span aria-hidden="true">↗</span>
-      </a>
-    </nav>
-
-    <div class="tools">
-      <a class="tool-link" href="/search/" title="搜索">搜索</a>
-      <button class="theme-toggle" type="button" aria-pressed="false">
-        <span class="theme-label">深色</span>
-      </button>
-      <button
-        class="menu-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="site-nav"
-        aria-label="打开导航菜单"
-      >
-        <span class="menu-label">菜单</span>
-        <span class="menu-icon" aria-hidden="true"></span>
-      </button>
+  </nav>
+  <div class="tools">
+    <a href="/search/" title="搜索" aria-label="搜索">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    </a>
+    <button type="button" class="palette-toggle" aria-label="主题色" title="主题色" aria-expanded="false" aria-controls="palette">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0 0 20c3 0 1-3 1-5s2-2 4-2c3 0 5-2 5-5S18 2 12 2Z"/><circle cx="7" cy="12" r="0.7"/><circle cx="10" cy="7.5" r="0.7"/><circle cx="16" cy="8" r="0.7"/></svg>
+    </button>
+    <div id="palette" hidden>
+      <label for="hue">主题色</label>
+      <output for="hue" id="hue-value">250</output>
+      <input type="range" id="hue" min="0" max="360" value="250"/>
+      <button type="button" id="reset-hue">恢复默认</button>
     </div>
+    <button class="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" title="切换明暗模式">
+      <svg class="night" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg>
+      <svg class="day" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="导航菜单">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
   </div>
 </header>
 
 <script>
-  const menuButton = document.querySelector<HTMLButtonElement>('.menu-toggle');
-  const navElement = document.querySelector<HTMLElement>('.nav');
-
-  const setMenu = (open: boolean) => {
-    menuButton?.setAttribute('aria-expanded', String(open));
-    menuButton?.setAttribute(
-      'aria-label',
-      open ? '关闭导航菜单' : '打开导航菜单',
-    );
-    navElement?.classList.toggle('is-open', open);
-  };
-
-  menuButton?.addEventListener('click', () => {
-    setMenu(menuButton.getAttribute('aria-expanded') !== 'true');
+  const root = document.documentElement;
+  const bar = document.querySelector<HTMLElement>('.masthead')!;
+  const menu = bar.querySelector<HTMLButtonElement>('.menu-toggle')!;
+  const nav = bar.querySelector<HTMLElement>('.nav')!;
+  const palette = bar.querySelector<HTMLElement>('#palette')!;
+  const paletteButton = bar.querySelector<HTMLButtonElement>('.palette-toggle')!;
+  const theme = bar.querySelector<HTMLButtonElement>('.theme-toggle')!;
+  const hue = bar.querySelector<HTMLInputElement>('#hue')!;
+  const value = bar.querySelector<HTMLOutputElement>('#hue-value')!;
+  function openPanel(panel?: HTMLElement) {
+    menu.setAttribute('aria-expanded', String(panel === nav));
+    nav.classList.toggle('is-open', panel === nav);
+    paletteButton.setAttribute('aria-expanded', String(panel === palette));
+    palette.hidden = panel !== palette;
+  }
+  menu.addEventListener('click', () => {
+    const open = !nav.classList.contains('is-open');
+    openPanel(open ? nav : undefined);
+    if (open) nav.querySelector('a')?.focus();
   });
-
-  // Escape 关闭移动端菜单，并把焦点还给触发按钮
+  paletteButton.addEventListener('click', () => {
+    openPanel(palette.hidden ? palette : undefined);
+    if (!palette.hidden) hue.focus();
+  });
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
-    if (menuButton?.getAttribute('aria-expanded') !== 'true') return;
-    setMenu(false);
-    menuButton.focus();
+    if (!palette.hidden) paletteButton.focus();
+    else if (nav.classList.contains('is-open')) menu.focus();
+    openPanel();
   });
-
-  const themeToggle = document.querySelector<HTMLButtonElement>('.theme-toggle');
-  const themeLabel = themeToggle?.querySelector<HTMLElement>('.theme-label');
-
-  // aria-pressed 表达「浅色模式是否为当前状态」；标签显示**当前**主题。
-  // 初始值必须在这里同步 —— Layout 的防闪烁脚本运行在 <head>，
-  // 那时按钮还不存在，无法在那里设置。
-  const syncTheme = () => {
-    const isLight = document.documentElement.dataset.theme === 'light';
-    themeToggle?.setAttribute('aria-pressed', String(isLight));
-    if (themeLabel) themeLabel.textContent = isLight ? '浅色' : '深色';
-  };
-
-  themeToggle?.addEventListener('click', () => {
-    const root = document.documentElement;
-    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-    root.dataset.theme = next;
-    localStorage.setItem('frees-theme', next);
+  for (const type of ['click', 'focusin']) {
+    document.addEventListener(type, (event) => {
+      if (event.target instanceof Node && !bar.contains(event.target)) openPanel();
+    });
+  }
+  matchMedia('(max-width: 900px)').addEventListener('change', () => openPanel());
+  function save(key: string, setting: string) {
+    try { localStorage.setItem(key, setting); } catch { /* 当前页面仍可切换。 */ }
+  }
+  function syncTheme() {
+    theme.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  }
+  syncTheme();
+  theme.addEventListener('click', () => {
+    openPanel();
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    save('frees-theme', root.dataset.theme);
     syncTheme();
   });
-
-  syncTheme();
+  hue.value = root.style.getPropertyValue('--hue') || '250';
+  value.value = hue.value;
+  function applyHue() {
+    value.value = hue.value;
+    root.style.setProperty('--hue', hue.value);
+    save('frees-hue', hue.value);
+  }
+  hue.addEventListener('input', applyHue);
+  bar.querySelector('#reset-hue')?.addEventListener('click', () => {
+    hue.value = hue.defaultValue;
+    applyHue();
+  });
 </script>
 
 <style>
-  /* masthead —— 编辑刊头，不是 SaaS navbar。
-     视觉语法：mono 元信息 + 发丝线 + 排版层级。
-     不用卡片、不用胶囊、不用圆形控件。 */
   .masthead {
-    position: relative;
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
     z-index: 20;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .masthead-inner {
-    width: min(calc(100% - var(--gutter) * 2), var(--content));
+    width: min(calc(100% - 2rem), var(--page-width));
     min-height: var(--header-h);
     margin-inline: auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 32px;
+    padding-inline: 1rem;
+    background: var(--card-bg);
+    border-radius: 0 0 var(--radius-large) var(--radius-large);
+    color: var(--text-75);
   }
-
-  /* 品牌：排版标记，不是圆形徽章 */
-  .brand {
+  a, button {
     display: inline-flex;
-    align-items: baseline;
-    gap: 12px;
-    color: var(--ink);
-    text-decoration: none;
-  }
-  .brand-mark {
-    padding-right: 12px;
-    border-right: 1px solid var(--line-strong);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-  }
-  .brand-name {
-    font-family: var(--font-display);
-    font-size: 17px;
-    letter-spacing: -0.01em;
-  }
-
-  /* 一级导航：mono 大写；当前项用发丝线标记，不用胶囊 */
-  .nav {
-    display: flex;
     align-items: center;
-    gap: clamp(18px, 2.4vw, 34px);
-  }
-  .nav a {
-    position: relative;
-    padding: 4px 0;
-    color: var(--ink-soft);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-decoration: none;
-    transition: color 140ms ease;
-  }
-  .nav a:hover {
-    color: var(--ink);
-  }
-  .nav a[aria-current='page'] {
-    color: var(--ink);
-  }
-  .nav a[aria-current='page']::after {
-    position: absolute;
-    right: 0;
-    bottom: -2px;
-    left: 0;
-    height: 1px;
-    background: var(--signal);
-    content: '';
-  }
-  .nav-external {
-    display: inline-flex;
+    justify-content: center;
     gap: 4px;
+    min-height: 44px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 150ms, background-color 150ms;
   }
-  .nav-external:hover {
+  a:hover, button:hover, button[aria-expanded='true'], a[aria-current] {
+    background: var(--btn-plain-bg-hover);
     color: var(--accent-text);
   }
-
-  .tools {
-    display: flex;
-    align-items: center;
-    gap: 18px;
+  .brand { padding-inline: 1rem; gap: 8px; color: var(--accent-text); }
+  svg {
+    width: 1.3rem;
+    height: 1.3rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
   }
-
-  /* 主题开关与菜单触发都是文字控件，不是圆形按钮 */
-  .tool-link,
-  .theme-toggle,
-  .menu-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--ink-soft);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    cursor: pointer;
-    transition: color 140ms ease;
+  .brand svg { width: 1.55rem; height: 1.55rem; color: var(--primary); }
+  .nav, .tools { display: flex; }
+  .nav a { padding-inline: clamp(12px, 1.5vw, 20px); }
+  .tools > a, .tools > button { width: 44px; }
+  .menu-toggle, :global([data-theme='dark']) .day, :global([data-theme='light']) .night { display: none; }
+  #palette, .nav.is-open {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    width: min(100%, 16rem);
+    border-radius: var(--radius-large);
+    background: var(--card-bg);
+    box-shadow: var(--shadow);
+    padding: 16px;
   }
-  .tool-link:hover,
-  .theme-toggle:hover,
-  .menu-toggle:hover {
-    color: var(--ink);
-  }
-  .tool-link {
-    text-decoration: none;
-  }
-
-  .menu-toggle {
-    display: none;
-  }
-  .menu-icon,
-  .menu-icon::after {
+  #palette output { float: right; color: var(--accent-text); }
+  #hue {
     display: block;
-    width: 16px;
-    height: 1px;
-    background: currentColor;
-    content: '';
+    width: 100%;
+    margin: 8px 0;
+    appearance: none;
+    border-radius: 1rem;
+    background: var(--hue-track);
+    accent-color: var(--accent-text);
+    cursor: pointer;
   }
-  .menu-icon::after {
-    transform: translateY(5px);
-  }
-
-  /* 移动端：独立设计，不是把桌面导航压扁。
-     收起时用 visibility 移出 Tab 序列 —— 仅 max-height + opacity 挡不住键盘。 */
+  #reset-hue { font-size: 0.875rem; padding-inline: 8px; }
   @media (max-width: 900px) {
-    .masthead-inner {
-      width: min(calc(100% - var(--gutter-mobile) * 2), var(--content));
-      flex-wrap: wrap;
-      gap: 0;
-    }
-    /* DOM 顺序是 brand → nav → tools（语义顺序），但移动端 nav 要占满一整行，
-       若不加 order 会把 tools 挤到第三行。用 order 让 brand 与 tools 同行，
-       nav 落到下一行，DOM 语义不受影响。 */
-    .brand {
-      order: 1;
-    }
-    .tools {
-      order: 2;
-    }
-    .nav {
-      order: 3;
-    }
-    .menu-toggle {
-      display: inline-flex;
-      min-height: 44px;
-    }
-    .theme-toggle {
-      min-height: 44px;
-    }
-    .nav {
-      width: 100%;
-      max-height: 0;
-      align-items: stretch;
-      flex-direction: column;
-      gap: 0;
-      overflow: hidden;
-      opacity: 0;
-      visibility: hidden;
-      transition:
-        max-height 200ms ease,
-        opacity 160ms ease,
-        visibility 0s linear 200ms;
-    }
-    .nav.is-open {
-      max-height: 60vh;
-      padding: 4px 0 20px;
-      opacity: 1;
-      visibility: visible;
-      transition:
-        max-height 200ms ease,
-        opacity 160ms ease,
-        visibility 0s;
-    }
-    .nav a {
-      min-height: 44px;
-      display: flex;
-      align-items: center;
-      border-bottom: 1px solid var(--line);
-      font-size: 13px;
-    }
-    .nav a[aria-current='page']::after {
-      display: none;
-    }
-    .nav a[aria-current='page'] {
-      border-bottom-color: var(--signal);
-    }
-    .nav-external {
-      min-height: 44px;
-      display: flex;
-      align-items: center;
-      border-bottom: 1px solid var(--line);
-      font-size: 13px;
-    }
+    .masthead { width: calc(100% - 1rem); padding-inline: 8px; }
+    .brand { padding-inline: 4px; gap: 4px; font-size: 0.9rem; }
+    .brand svg { width: 1.25rem; }
+    .menu-toggle { display: inline-flex; }
+    .nav { display: none; }
+    .nav.is-open { display: flex; flex-direction: column; max-height: 65svh; overflow: auto; }
+    .nav a { justify-content: start; }
+    .tools > a, .tools > button { width: clamp(36px, 11vw, 44px); }
   }
 </style>

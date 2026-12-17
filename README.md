@@ -11,6 +11,18 @@ Frees Ling 的个人数字花园、公开作品档案与本地优先创作工具
 - 当前状态：[docs/execution/STATE.md](docs/execution/STATE.md)
 - 任务清单：[docs/execution/TASKS.md](docs/execution/TASKS.md)
 
+## 第二版博客（Fuwari）
+
+主站沿用 Astro 7 与根目录 npm 锁文件，移植自历史提交 `6f1cc10` 中的
+`archives/sites/Frees-Blog`（[Fuwari 许可](docs/licenses/Fuwari.txt)）。
+首页按发布时间每页 8 篇，`/archive/` 保留标签与分类查询。旧地址 `/posts/<slug>/`
+跳转至同文 `/blog/<slug>/`，保留章节锚点。无需安装旧工程或启动旧后端。
+
+`npm ci` 安装后运行 `npm run build`、`npm run check:html`、`npm run preview`
+检查根站。历史快照仍由 `/history/` 单独访问，不用于主站渲染。
+升级 rehype-katex、css-select 或 SVGO 时同步核对根目录 overrides、公式渲染和图片优化，
+并用 `npm audit --package-lock-only --audit-level=low` 复查传递依赖。
+
 ## 项目是什么
 
 这个仓库同时承载两个边界清晰的产品面：
