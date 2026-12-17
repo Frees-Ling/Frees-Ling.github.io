@@ -9,10 +9,11 @@ export const site = {
   repo: 'Frees-Ling/Frees-Ling.github.io',
 };
 
-/** 第二版导航。项目、文章总览等后续栏目仍保留在页脚。 */
+/** 主导航：保留第二版入口，让代表作品也容易找到。 */
 export const nav = [
   { href: '/', label: '首页', title: '首页' },
   { href: '/archive/', label: '归档', title: '归档' },
+  { href: '/projects/', label: '作品', title: '作品与项目' },
   { href: '/about/', label: '关于', title: '关于' },
   { href: '/friends/', label: '友链', title: '朋友们' },
 ];
@@ -25,12 +26,9 @@ export const secondaryNav = [
     label: '本地工具箱',
     latin: 'WEB HUB',
   },
-  // research 与 notes 在五区导航里并入 WORK / NOTES 标签之下，
-  // 但作为独立页面仍然存在，必须在页脚可到达 —— 否则成为孤儿页。
   { href: '/topics/', label: '主题', latin: 'TOPICS' },
   { href: '/research/', label: '研究', latin: 'RESEARCH' },
   { href: '/notes/', label: '随笔', latin: 'NOTES' },
-  { href: '/projects/', label: '项目', latin: 'PROJECTS' },
   { href: '/blog/', label: '文章', latin: 'BLOG' },
   { href: '/now/', label: '此刻', latin: 'NOW' },
   { href: '/music/', label: '声音', latin: 'MUSIC' },
@@ -38,6 +36,12 @@ export const secondaryNav = [
   { href: '/guestbook/', label: '留言板', latin: 'GUESTBOOK' },
   { href: '/history/', label: '历史', latin: 'HISTORY' },
 ];
+
+/** 第二版作者侧栏的开往 · 友链接力入口。 */
+export const travellings = {
+  label: '开往 · 友链接力',
+  href: 'https://www.travellings.cn/go.html',
+};
 
 export const socials = [
   { label: 'GitHub', href: 'https://github.com/Frees-Ling' },

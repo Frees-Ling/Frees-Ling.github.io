@@ -2,9 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 import { Content } from '../content/about.md';
 import { socials } from '../data/site';
+const title = '关于我';
 ---
-<Layout title="关于我" description="认识凛风（Frees Ling）：学生、开发者、AI 与音乐探索者。">
+<Layout title={title} description="认识凛风（Frees Ling）：学生、开发者、AI 与音乐探索者。">
   <div class="container section prose">
+    <h1>{title}</h1>
     <Content />
     <div class="social-row">{socials.map((item) => <a class="button" href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a>)}</div>
   </div>
