@@ -24,7 +24,7 @@ import { fileURLToPath } from 'node:url';
 
 import sharp from 'sharp';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const MASTER = join(ROOT, 'src/assets/banner.jpg');
 const OUT = join(ROOT, 'public/og/banner.jpg');
 const MANIFEST = join(ROOT, 'public/og/manifest.json');

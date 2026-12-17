@@ -9,21 +9,12 @@ export const site = {
   repo: 'Frees-Ling/Frees-Ling.github.io',
 };
 
-/**
- * 一级导航。标签用拉丁大写是有意的编辑/技术语域选择 ——
- * 它把站点的「档案 / 索引」气质直接写进框架，且与 FIELD LOG 的命名一致。
- * 中文标题放在 title 上，兼顾可理解性。
- *
- * URL 一律保持现有路径（见 docs/information-architecture.md）：
- * WORK 指向 /projects/、NOTES 指向 /blog/，不新增 /work/ 或 /notes/ 路由 ——
- * GitHub Pages 不支持服务端重定向，新增路由会产生 404 或重定向页。
- */
+/** 第二版导航。项目、文章总览等后续栏目仍保留在页脚。 */
 export const nav = [
   { href: '/', label: '首页', title: '首页' },
-  { href: '/projects/', label: '项目', title: '项目' },
-  { href: '/blog/', label: '文章', title: '文章' },
   { href: '/archive/', label: '归档', title: '归档' },
   { href: '/about/', label: '关于', title: '关于' },
+  { href: '/friends/', label: '友链', title: '朋友们' },
 ];
 
 /** 页脚承载的低频页面 —— 与一级导航互补，两者合计覆盖全站，不留孤岛。 */
@@ -39,7 +30,8 @@ export const secondaryNav = [
   { href: '/topics/', label: '主题', latin: 'TOPICS' },
   { href: '/research/', label: '研究', latin: 'RESEARCH' },
   { href: '/notes/', label: '随笔', latin: 'NOTES' },
-  { href: '/friends/', label: '朋友们', latin: 'FRIENDS' },
+  { href: '/projects/', label: '项目', latin: 'PROJECTS' },
+  { href: '/blog/', label: '文章', latin: 'BLOG' },
   { href: '/now/', label: '此刻', latin: 'NOW' },
   { href: '/music/', label: '声音', latin: 'MUSIC' },
   { href: '/gallery/', label: '相册', latin: 'GALLERY' },

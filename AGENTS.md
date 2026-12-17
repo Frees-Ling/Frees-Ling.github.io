@@ -1,7 +1,7 @@
 # 项目说明
 
 Frees Ling 的个人数字花园，使用 Astro 构建并部署到 GitHub Pages。
-当前站点源码位于仓库根目录，旧版工程已归档到 `archives/sites/Frees-Blog/`。
+当前站点源码位于根目录的 `src/`，旧版工程和静态快照的入口见 `archives/README.md`。
 
 ## 开始工作前
 
@@ -28,7 +28,7 @@ astro dev --background
 用 `astro dev stop`、`astro dev status`、`astro dev logs` 管理后台服务器。
 
 包管理器统一用 **npm**（根目录有 `package-lock.json`）。
-`archives/sites/Frees-Blog/` 里的 `pnpm-lock.yaml` 是旧工程的残留，不要混用。
+Git 历史中旧工程的 `pnpm-lock.yaml` 仅供查阅，不能与根目录的 npm 锁文件混用。
 
 ## 常用命令
 

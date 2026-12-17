@@ -25,7 +25,7 @@ export type Post = CollectionEntry<'posts'>;
  *
  * 因此本模块当前只提供**数据接口**，不批量改写文章 frontmatter。
  * 待编号在页面上正式启用时，可运行一次性脚本把推导结果固化进 frontmatter，
- * 之后便完全稳定（见 docs/redesign-progress.md 的 P7 计划）。
+ * 之后便完全稳定（见 docs/audit/redesign-progress.md 的 P7 计划）。
  */
 export function buildReferenceIndex(posts: Post[]): Map<string, string> {
   const index = new Map<string, string>();

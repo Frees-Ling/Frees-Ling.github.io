@@ -90,7 +90,7 @@ chmod -R a-w archives public/history
 - 状态: **待你操作**（不阻塞开发）
 - 影响: 无 —— 钥匙串与切换脚本已就绪，不轮换也能继续开发
 
-步骤见 `docs/security.md`，摘要：先建新 key → 存入钥匙串 → 切换 → **验证** → 最后才撤销旧 key。
+步骤见 `docs/security/security.md`，摘要：先建新 key → 存入钥匙串 → 切换 → **验证** → 最后才撤销旧 key。
 
 在完成之前，所有不依赖新凭证的研究与开发均可继续。
 

@@ -2,7 +2,7 @@
 
 状态：`BACKLOG / READY / ACTIVE / DONE`。
 
-> 这四个值是 `scripts/check-tasks.mjs` 的 `VALID_STATUS`，闸门会拒绝其它写法。
+> 这四个值是 `scripts/checks/check-tasks.mjs` 的 `VALID_STATUS`，闸门会拒绝其它写法。
 > 此前这里写的是六个（多了 `BLOCKED` / `DROPPED`）—— 照文档写就会让闸门变红。
 > 「被阻塞」不是一个人填的状态，而是**由依赖算出来的**：
 > `check:tasks` 会报告哪些任务的前置还没完成，那个结论比手填的可信。
@@ -72,7 +72,7 @@ Commit：本文件所在的 GOV-001 治理提交。
 
 Acceptance：任务清单可被机器校验 —— 重复 id、非法状态、悬空依赖、依赖成环都要报错。
 
-Delivered：`scripts/check-tasks.mjs`，接入 `npm run check:tasks`，并进入 CI 与 Stop hook。
+Delivered：`scripts/checks/check-tasks.mjs`，接入 `npm run check:tasks`，并进入 CI 与 Stop hook。
 
 Evidence：
 
@@ -199,7 +199,7 @@ Acceptance：
 - 键盘、Escape、焦点回交、收起导航不可聚焦。
 - 导航和页脚覆盖全部主要路由，旧 URL 可达。
 - 对比度、控制台、HTML、token、a11y、构建闸门通过。
-- `docs/redesign-progress.md` 不再保留矛盾/重复状态行。
+- `docs/audit/redesign-progress.md` 不再保留矛盾/重复状态行。
 
 Evidence：
 
@@ -230,7 +230,7 @@ Evidence：
    占用渲染进程主线程。已核实生产返回 200、页面 2 秒内 `readyState=complete`，
    属无头自动化固有限制而非用户可见缺陷；门禁改为只对其做 HTTP 可达性检查并记录原因。
 
-<!-- 修复 1–4 的提交见本文件所在提交；缺陷 5 的判定依据见 docs/redesign-progress.md -->
+<!-- 修复 1–4 的提交见本文件所在提交；缺陷 5 的判定依据见 docs/audit/redesign-progress.md -->
 
 Commit：本文件所在提交。
 
@@ -294,7 +294,7 @@ Objective：收敛 6 处各自实现的文章列表，让栏目由数据驱动�
 
 Evidence：
 
-**① 统一编排器** —— 新增 `src/components/PostList.astro`，差异由三个正交维度表达
+**① 统一编排器** —— 新增 `src/components/blog/PostList.astro`，差异由三个正交维度表达
 （`variant` card/row/index × `density` × `lead` + `groupBy`），替代了此前分散在
 首页、`/blog/`、`/archive/`、`/tags/`、`/notes/`、`/research/` 的 6 份实现。
 其中「两列网格 + 首篇跨列」这条规则此前被复制 5 遍，每份带一个自己的 900px 媒体查询。
@@ -312,7 +312,7 @@ Evidence：
 现在栏目为 8 / 5 篇，全部来自真实数据。
 
 **④ 人工内容字段可验证** —— schema 新增可选 `section`（人工覆盖归属，优先级高于标签推断）；
-新增 `scripts/check-content.mjs`，接入 `npm run check:content`、`quality.yml`
+新增 `scripts/checks/check-content.mjs`，接入 `npm run check:content`、`quality.yml`
 与 `stop-commit.sh` 的 CHECKS。它拦下三类**原本完全静默**的错误：
 `section` 拼写错误、`updated` 早于 `published`、`sections.ts` 里声明了不存在的标签。
 未归入任何栏目的文章会以警告列出（当前 4 篇），不隐藏。
@@ -395,7 +395,7 @@ Acceptance：确定语义节点、样式责任、Studio 复用边界、fixture �
 
 Evidence：
 
-契约写入 **`docs/article-renderer.md`**。核心结论基于对 17 篇产出 HTML 的实际清点：
+契约写入 **`docs/site/article-renderer.md`**。核心结论基于对 17 篇产出 HTML 的实际清点：
 
 - **元素种类 61，而 `transformer` 一篇独占 59 种**（其余 16 篇只有 28–30 种），
   含 543 个 `h2`、546 个 `hr` 与全套 KaTeX 节点。
@@ -999,7 +999,7 @@ Commit：本文件所在提交。
 
 Acceptance：记录章节划分、旧 slug/anchor 兼容、搜索/RSS/SEO 策略、迁移脚本和回滚；迁移前后内容 hash/覆盖率可核验。
 
-Delivered：`docs/transformer-chaptering.md`
+Delivered：`docs/site/transformer-chaptering.md`
 
 Evidence：
 
@@ -1039,7 +1039,7 @@ Commit：本文件所在提交。
 - Priority: P1
 - Depends-On: RENDER-002
 
-Objective：按 `docs/transformer-chaptering.md` 落地页内分章。
+Objective：按 `docs/site/transformer-chaptering.md` 落地页内分章。
 
 Delivered：
 
@@ -1090,8 +1090,8 @@ Commit：本文件所在提交。
 
 Acceptance：响应式图像、固定尺寸、懒加载、OG 独立资产、字体体积/CLS 预算；构建不依赖不稳定网络。
 
-Delivered：`src/assets/` 母版 + `astro:assets` 响应式管线 + `scripts/build-og.mjs` +
-`scripts/check-assets.mjs` + `scripts/check-offline-build.mjs`；迁移到 astro:assets 的
+Delivered：`src/assets/` 母版 + `astro:assets` 响应式管线 + `scripts/assets/build-og.mjs` +
+`scripts/checks/check-assets.mjs` + `scripts/checks/check-offline-build.mjs`；迁移到 astro:assets 的
 是 gallery 与 about 两页。
 
 **原图不再进产物。** `public/images/banner.jpg`（1196 KB）与 `avatar.jpg`（80 KB）
@@ -1110,8 +1110,8 @@ Delivered：`src/assets/` 母版 + `astro:assets` 响应式管线 + `scripts/bui
 KaTeX 数学字体文件（1048 KB），实测**无公式的页面字体请求为 0**，
 transformer（499 个公式）请求 8 个。
 
-**新增 `scripts/check-assets.mjs`**：图片尺寸/体积/总量预算、字体只许 KaTeX 一族
-且不许外链、OG 图与母版哈希一致。**新增 `scripts/check-offline-build.mjs`**：
+**新增 `scripts/checks/check-assets.mjs`**：图片尺寸/体积/总量预算、字体只许 KaTeX 一族
+且不许外链、OG 图与母版哈希一致。**新增 `scripts/checks/check-offline-build.mjs`**：
 在 `sandbox-exec`（macOS）或 `unshare -rn`（Linux）下断网跑一次完整构建，
 实测 2.5s 通过。
 
@@ -1158,7 +1158,7 @@ Acceptance：schema、slug、摘要、TOC、媒体引用、预览、验证与 Gi
 - Priority: P0
 - Depends-On: STUDIO-001, RENDER-001
 
-Delivered：迁移 v6 + `studio/memory/service.mjs` + 契约文档 `docs/memory-service.md`
+Delivered：迁移 v6 + `studio/memory/service.mjs` + 契约文档 `docs/studio/memory-service.md`
 + 31 项测试。
 
 **先核实再动手**：验收里的「三层分离」「来源与审核状态」「AI 不得直接当事实」
@@ -1450,7 +1450,7 @@ Acceptance：ARTICLE/KNOWLEDGE/PROJECT 共用稳定 block ID 和生产渲染预�
 **已完成的部分**（提交见下方）：渲染管线抽取 + 预览一致性闸门 + 稳定 block ID。
 
 Delivered：`src/utils/markdown-pipeline.mjs`（公开站与预览的共用真相源）、
-`scripts/check-preview-parity.mjs`（`npm run check:preview`）、
+`scripts/checks/check-preview-parity.mjs`（`npm run check:preview`）、
 `src/utils/blocks.mjs`（三种文档类型共用的稳定 block ID）。
 
 #### 稳定 block ID
@@ -1981,7 +1981,7 @@ Commit：本文件所在提交。
 
 Acceptance：明确是否真的需要公网 Owner mode；若需要，覆盖 TOTP、会话、重放、撤销、恢复和限流；OTP 不参与加密。
 
-Delivered：`docs/security-threat-model.md` + `studio/server/guard.mjs` + 16 项测试。
+Delivered：`docs/security/security-threat-model.md` + `studio/server/guard.mjs` + 16 项测试。
 
 **结论：不需要公网 Owner mode。** 不是「暂时不做」，是当前架构里
 根本没有那条路径 —— BIND_HOST 是常量且注释写明不允许改、不存在任何发布到
@@ -2043,4 +2043,4 @@ Acceptance：新环境通过 Studio UI 恢复并生成迁移报告；失败不�
 
 ## 完成任务归档
 
-公共站 P0–P3、P5a、P5c 的详细证据与提交记录保留在 `docs/redesign-progress.md`，避免在此重复。
+公共站 P0–P3、P5a、P5c 的详细证据与提交记录保留在 `docs/audit/redesign-progress.md`，避免在此重复。

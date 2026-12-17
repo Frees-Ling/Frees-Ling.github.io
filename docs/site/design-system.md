@@ -267,7 +267,7 @@ Header 在 850px 折叠导航并收窄到 `calc(100% - 32px)`，而容器在 760
 **761–849px 区间左右边距错位 8px**。统一到 900px 后消失。
 
 > CSS 变量不能用在 `@media` 里，所以断点值必须在 `tokens.css` 顶部以注释形式
-> 记录为「唯一真相」，并由 `scripts/check-tokens.mjs` 强制校验。
+> 记录为「唯一真相」，并由 `scripts/checks/check-tokens.mjs` 强制校验。
 
 ### 网格
 

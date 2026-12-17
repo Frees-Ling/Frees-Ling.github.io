@@ -61,26 +61,37 @@
 
 | 文档 | 用途 |
 | --- | --- |
-| [`information-architecture.md`](information-architecture.md) | 导航、页面层级、路径和栏目职责 |
-| [`article-renderer.md`](article-renderer.md) | Markdown 到公开站/Studio 预览的共同渲染契约 |
-| [`transformer-chaptering.md`](transformer-chaptering.md) | Transformer 超长文章的页内分章与锚点保护方案 |
-| [`design-system.md`](design-system.md) | FREES / FIELD LOG 的视觉语言、组件原则和设计母题 |
-| [`visual-direction.md`](visual-direction.md) | “私人数字书房”方向及其与既有设计的关系 |
-| [`design-audit.md`](design-audit.md) | 2026-09-16 设计与技术基线审计，属于时间点证据 |
-| [`redesign-plan.md`](redesign-plan.md) | 公共站重设计专项的阶段计划 |
-| [`redesign-progress.md`](redesign-progress.md) | 重设计阶段的历史进度与验收证据 |
+| [`site/information-architecture.md`](site/information-architecture.md) | 导航、页面层级、路径和栏目职责 |
+| [`site/article-renderer.md`](site/article-renderer.md) | Markdown 到公开站/Studio 预览的共同渲染契约 |
+| [`site/transformer-chaptering.md`](site/transformer-chaptering.md) | Transformer 超长文章的页内分章与锚点保护方案 |
+| [`site/design-system.md`](site/design-system.md) | FREES / FIELD LOG 的视觉语言、组件原则和设计母题 |
+| [`site/visual-direction.md`](site/visual-direction.md) | “私人数字书房”方向及其与既有设计的关系 |
 
 设计审计和进度文档保留当时观察，不应为了让历史“看起来一直正确”而回写结论。现行设计规则以实现、
 设计系统、ADR 和当前任务验收为准。
+
+## 历史审计与变更证据
+
+以下记录用于追溯当时的判断，不替代现行设计文档、依赖锁文件和最新安全审计。
+
+| 文档 | 用途 |
+| --- | --- |
+| [站点审查](audit/site-review-2026-09-17.md) | 2026-09-17 站点检查记录 |
+| [设计审计](audit/design-audit.md) | 2026-09-16 设计与技术基线 |
+| [重设计计划](audit/redesign-plan.md) | 旧公共站重设计专项的阶段计划 |
+| [重设计进度](audit/redesign-progress.md) | 历史进度与验收证据 |
+| [AdSense 整改](audit/adsense-remediation-20261103.md) | 2026-11-03 广告与索引整改记录 |
+| [GA4 就绪检查](audit/ga4-blog-readiness-20261106.md) | 2026-11-06 统计同意方案和验收边界 |
+| [依赖审计报告](audit/dependency-candidate-audit-20261103.json) | 2026-11-03 的审计快照，不代表当前状态 |
 
 ## Studio、知识、记忆与安全
 
 | 文档 | 用途 |
 | --- | --- |
-| [`knowledge-base.md`](knowledge-base.md) | 私人知识库的硬约束、数据层与本地服务实现 |
-| [`memory-service.md`](memory-service.md) | 长期记忆的审核、纠正、冲突、可见性和来源契约 |
-| [`security.md`](security.md) | 凭证轮换、钥匙串使用、泄漏防护和实际操作步骤 |
-| [`security-threat-model.md`](security-threat-model.md) | Owner 认证威胁模型及本地场景下仍成立的风险 |
+| [`studio/knowledge-base.md`](studio/knowledge-base.md) | 私人知识库的硬约束、数据层与本地服务实现 |
+| [`studio/memory-service.md`](studio/memory-service.md) | 长期记忆的审核、纠正、冲突、可见性和来源契约 |
+| [`security/security.md`](security/security.md) | 凭证轮换、钥匙串使用、泄漏防护和实际操作步骤 |
+| [`security/security-threat-model.md`](security/security-threat-model.md) | Owner 认证威胁模型及本地场景下仍成立的风险 |
 
 涉及密钥、认证、备份、删除和公网暴露的修改，不能只更新实现；必须同步检查安全模型、测试矩阵和恢复
 路径。真实密钥不得进入文档示例。
@@ -123,23 +134,23 @@
 
 ### 修改公开站或文章
 
-1. `information-architecture.md`
-2. `design-system.md` 与 `visual-direction.md`
-3. `article-renderer.md`
-4. 涉及 Transformer 时再读 `transformer-chaptering.md`
+1. `site/information-architecture.md`
+2. `site/design-system.md` 与 `site/visual-direction.md`
+3. `site/article-renderer.md`
+4. 涉及 Transformer 时再读 `site/transformer-chaptering.md`
 
 ### 修改 Studio、AI 或知识系统
 
 1. `architecture/ARCHITECTURE.md`
 2. `architecture/DATA_MODEL.md`
-3. `knowledge-base.md` 与 `memory-service.md`
-4. `architecture/SECURITY_MODEL.md` 与 `security-threat-model.md`
+3. `studio/knowledge-base.md` 与 `studio/memory-service.md`
+4. `architecture/SECURITY_MODEL.md` 与 `security/security-threat-model.md`
 
 ### 修改备份、媒体或外部集成
 
 1. `architecture/STORAGE_MODEL.md`
 2. `architecture/RECOVERY_MODEL.md`
-3. `security.md`
+3. `security/security.md`
 4. `research/OPEN_QUESTIONS.md` 与对应供应商研究
 
 ## 文档维护规则

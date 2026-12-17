@@ -15,15 +15,15 @@
  * 降权到列表末尾并标注，不隐藏。
  */
 import PostCard from './PostCard.astro';
-import { buildListModel, isThin } from '../utils/posts-query';
-import type { Relation } from '../utils/relations';
+import { buildListModel, isThin } from '../../utils/posts-query';
+import type { Relation } from '../../utils/relations';
 import {
   formatDate,
   formatShortDate,
   normalizeCategory,
   postHref,
   type Post,
-} from '../utils/posts';
+} from '../../utils/posts';
 
 interface Props {
   posts: Post[];

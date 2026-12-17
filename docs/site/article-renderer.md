@@ -49,6 +49,16 @@
 **判断规则**：一个选择器如果作用于 `.prose` 内部 → 归 `prose.css`；
 作用于 `.prose` 外部 → 归页面。不要两头都写。
 
+### Fuwari 正文字号与 Studio 的同步（2026-12-17）
+
+`src/pages/blog/[...slug].astro` 与 Studio 预览使用同一个
+`class="prose" data-prose-fuwari` 作用域和 `src/styles/prose.css`。
+尺寸对照 [官方模板的 Markdown 样式](https://github.com/saicaca/fuwari/blob/6d39b0d/src/styles/markdown.css)
+以及此仓库 `e704160` 的第二版快照。正文桌面为 16px / 28px，窄屏为
+14px / 24.5px；代码块分别为 14px / 24px 和 12.25px / 21px。
+分隔线、代码与段落保持紧凑，不改变 Markdown、目录锚点和共享公式渲染管线。
+`/about/` 等普通页面不启用这个正文作用域。
+
 ---
 
 ## 三、本次审计发现并修复的缺陷

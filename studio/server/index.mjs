@@ -3,7 +3,7 @@
 // 只绑 127.0.0.1，用随机 token 鉴权。**不提供任何对公网开放的开关** ——
 // 不是「默认关闭」，而是根本不存在那条代码路径。
 //
-// 私人数据从不离开本机（docs/knowledge-base.md 的架构决定）。
+// 私人数据从不离开本机（docs/studio/knowledge-base.md 的架构决定）。
 //
 // 启动：
 //   node studio/server/index.mjs

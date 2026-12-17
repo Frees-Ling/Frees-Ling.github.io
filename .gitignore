@@ -28,3 +28,8 @@ pnpm-debug.log*
 
 # claude code local overrides（个人本地设置，不共享）
 .claude/settings.local.json
+
+# Local browser and dependency-check output
+/test-results/
+/dependency-baseline-audit.json
+/dependency-candidate-audit.json

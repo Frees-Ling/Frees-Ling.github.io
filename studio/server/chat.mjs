@@ -198,7 +198,7 @@ async function route(req, res, deps, { path, method, readBody, send, url }) {
     // URL 里的对话 id 必须与消息实际所属的对话一致。
     //
     // 这不是权限检查（本服务是单用户本地服务，没有第二个主体可供越权，
-    // 见 docs/knowledge-base.md 与 ADR-002），而是**语义正确性**：
+    // 见 docs/studio/knowledge-base.md 与 ADR-002），而是**语义正确性**：
     // 路径声明「从这段对话提取记忆」，那么来源就必须真在这段对话里。
     // 不校验的话，来源链会记下一个与服务端事实不符的出处 ——
     // 而来源错了比没有来源更糟，追溯功能正建立在它可信的前提上。

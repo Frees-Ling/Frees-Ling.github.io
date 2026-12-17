@@ -1,0 +1,20 @@
+---
+import type { Page, GetStaticPaths } from 'astro';
+import Layout from '../layouts/Layout.astro';
+import ArticleFeed, { POSTS_PER_PAGE } from '../components/blog/ArticleFeed.astro';
+import { getAllPosts } from '../utils/posts-query';
+import type { Post } from '../utils/posts';
+
+// 首页由 index.astro 输出到 /，避免额外生成内容相同的 /1/。
+export const getStaticPaths = (async ({ paginate }) =>
+  paginate(await getAllPosts(), { pageSize: POSTS_PER_PAGE }).slice(1)
+) satisfies GetStaticPaths;
+
+interface Props {
+  page: Page<Post>;
+}
+const { page } = Astro.props;
+---
+<Layout feed={true} title={`文章 · 第 ${page.currentPage} 页`}>
+  <ArticleFeed posts={page.data} current={page.currentPage} total={page.lastPage} />
+</Layout>

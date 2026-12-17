@@ -1,7 +1,9 @@
 ---
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import AnalyticsPreferences from '../components/AnalyticsPreferences.astro';
+import FuwariBanner from '../components/layout/FuwariBanner.astro';
+import FuwariSidebar from '../components/layout/FuwariSidebar.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import AnalyticsPreferences from '../components/layout/AnalyticsPreferences.astro';
 import { site } from '../data/site';
 import '../styles/tokens.css';
 import '../styles/base.css';
@@ -14,6 +16,8 @@ interface Props {
   description?: string;
   image?: string;
   article?: boolean;
+  feed?: boolean;
+  canonicalPath?: string;
   noindex?: boolean;
   published?: Date;
   updated?: Date;
@@ -23,18 +27,20 @@ interface Props {
 //
 // 这两者要求相反：展示图要带内容哈希、要多档 srcset、产物最好是 WebP；
 // 而 og:image 必须是一个**不带哈希的固定绝对 URL**，且得是社交平台
-// 都认的 JPEG。用同一张图会同时踩中三条（见 scripts/build-og.mjs）。
+// 都认的 JPEG。用同一张图会同时踩中三条（见 scripts/assets/build-og.mjs）。
 const {
   title,
   description = site.description,
   image = '/og/banner.jpg',
   article = false,
+  feed = false,
+  canonicalPath = Astro.url.pathname,
   noindex = false,
   published,
   updated,
 } = Astro.props;
 const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.description}`;
-const canonical = new URL(Astro.url.pathname, site.url);
+const canonical = new URL(canonicalPath, site.url);
 const analyticsEligible = !noindex && !/^\/(privacy|search|history)(\/|$)/.test(Astro.url.pathname);
 const socialImage = new URL(image, site.url);
 const pageDescription = description.trim() || title || site.description;
@@ -67,12 +73,12 @@ const structuredData = JSON.stringify({
     <script is:inline src="/google-consent-init.js"></script>
     <meta
       name="theme-color"
-      content="#06171d"
+      content="#0b0e14"
       media="(prefers-color-scheme: dark)"
     />
     <meta
       name="theme-color"
-      content="#ebe6d9"
+      content="#eaeef4"
       media="(prefers-color-scheme: light)"
     />
     <meta name="description" content={pageDescription} />
@@ -99,9 +105,16 @@ const structuredData = JSON.stringify({
     <title>{pageTitle}</title>
     <script is:inline>
       (() => {
-        const saved = localStorage.getItem('frees-theme');
-        const theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-        document.documentElement.dataset.theme = theme;
+        const root = document.documentElement;
+        root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        try {
+          const saved = localStorage.getItem('frees-theme');
+          if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+          const hue = localStorage.getItem('frees-hue');
+          if (hue && /^\d{1,3}$/.test(hue) && Number(hue) <= 360) {
+            root.style.setProperty('--hue', hue);
+          }
+        } catch { /* 浏览器可能禁用了本地存储。 */ }
       })();
     </script>
     <!-- 页面级 head 注入点。没有它时，页面只能把 <link>/<script> 写在 </Layout>
@@ -113,7 +126,11 @@ const structuredData = JSON.stringify({
     <a class="skip-link" href="#main-content">跳到正文</a>
     <div class="site-shell">
       <Header />
-      <main id="main-content"><slot /></main>
+      <FuwariBanner />
+      <div class="blog-grid">
+        <main id="main-content" class:list={{ feed, sheet: !feed }}><slot /></main>
+        <div class="sidebar" data-pagefind-ignore><FuwariSidebar /></div>
+      </div>
       <AnalyticsPreferences eligible={analyticsEligible} />
       <Footer />
       <dialog id="fl-privacy-modal" class="privacy-notice" aria-labelledby="privacy-notice-title" data-pagefind-ignore>
@@ -125,7 +142,7 @@ const structuredData = JSON.stringify({
           <button type="button" class="button" data-blog-analytics-choice="granted">允许访问统计</button>
           <button type="button" class="button" data-blog-analytics-choice="denied">拒绝或撤回访问统计</button>
         </div>
-        <p>主题偏好保存在浏览器本地。文章评论会连接 Giscus / GitHub，外部链接、音乐及其他嵌入服务可能接收必要的连接信息。</p>
+        <p>主题和主题色偏好保存在浏览器本地。文章评论会连接 Giscus / GitHub，外部链接、音乐及其他嵌入服务可能接收必要的连接信息。</p>
         <p><a href="/privacy/">阅读隐私说明</a></p>
         <form method="dialog"><button class="button" autofocus>关闭</button></form>
       </dialog>

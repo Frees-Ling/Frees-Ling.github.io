@@ -14,9 +14,6 @@ html {
 body {
   min-height: 100vh;
   margin: 0;
-  /* 平铺纸面。此前这里叠了两层 radial-gradient 光晕（旧青色 #64d8ca 与
-     旧珊瑚色 #ff8066）—— 属于「发光装饰」，与 FIELD LOG 的克制语言相悖，
-     且是纯装饰性绘制成本。改为单一底色。 */
   background: var(--canvas);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -24,17 +21,6 @@ body {
   line-height: 1.7;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-}
-
-/* 纸张噪点纹理 */
-body::before {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E");
-  opacity: 0.05;
-  content: '';
-  pointer-events: none;
 }
 
 ::selection {
@@ -59,8 +45,45 @@ input {
   display: flex;
   flex-direction: column;
 }
-main {
+.blog-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 17.5rem minmax(0, 1fr);
+  grid-template-areas: 'sidebar main';
+  align-items: start;
+  gap: 1rem;
+  width: min(calc(100% - 2rem), var(--page-width));
+  margin: -3.5rem auto 0;
   flex: 1;
+}
+.sidebar {
+  grid-area: sidebar;
+  align-self: stretch;
+  min-width: 0;
+}
+.sidebar > .fuwari-sidebar {
+  height: 100%;
+}
+main {
+  grid-area: main;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sheet {
+  background: var(--card-bg);
+  border-radius: var(--radius-large);
+  display: flow-root;
+}
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .blog-grid {
+    grid-template-areas: 'main' 'sidebar';
+    grid-template-columns: minmax(0, 1fr);
+    width: min(calc(100% - 1rem), var(--page-width));
+  }
 }
 
 .skip-link {

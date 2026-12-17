@@ -1,0 +1,45 @@
+---
+import { nav, secondaryNav, site } from '../../data/site';
+const links = [...nav, ...secondaryNav];
+---
+
+<footer class="colophon" data-pagefind-ignore>
+  <nav aria-label="页脚导航">
+    {links.map((item) => <a href={item.href}>{item.label}</a>)}
+    <a href="/rss.xml">RSS</a>
+    <button type="button" class="privacy-pref-button"
+      onclick="if (typeof window.openPrivacyPreferences === 'function') window.openPrivacyPreferences();">隐私偏好</button>
+  </nav>
+  <p>© {new Date().getFullYear()} {site.owner} · Powered by
+    <a href="https://astro.build/">Astro</a> &amp;
+    <a href="https://github.com/saicaca/fuwari">Fuwari</a>
+    <a href="#top">↑ 回到顶部</a>
+  </p>
+</footer>
+
+<style>
+  .colophon {
+    width: min(calc(100% - 2rem), var(--page-width));
+    margin: 40px auto 0;
+    padding: 24px 0;
+    color: var(--ink-soft);
+    border-top: 1px dashed var(--line-strong);
+    text-align: center;
+    font-size: 0.875rem;
+  }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 16px; }
+  a, button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  p { margin: 0; }
+  p a { margin-inline: 4px; color: var(--accent-text); }
+  a:hover, button:hover { color: var(--accent-text); text-decoration: underline; }
+</style>

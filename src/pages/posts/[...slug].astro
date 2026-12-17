@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { postHref } from '../../utils/posts';
+
+export async function getStaticPaths() {
+  // Fuwari v2 已发布的地址（来自 public/history/v2/posts/）。
+  // 这是历史 URL 契约，不是当前文章列表；新文章不需要额外的旧地址。
+  const legacySlugs = [
+    'ai',
+    'code-for-py310',
+    'competition-write',
+    'fankui',
+    'index',
+    'learn-for-github',
+    'lovev10',
+    'meeting',
+    'new-way-to-ubuntu',
+    'qa',
+    'shadowrocket',
+    'simple-ai',
+    'thinking',
+    'transformer',
+    'unitree-go2-demo',
+    'yolo-shubiao',
+    'yolo-train-recommand',
+  ];
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  const destinations = new Map(posts.map((post) => [postHref(post), post]));
+
+  return legacySlugs.map((slug) => {
+    const post = destinations.get(`/blog/${slug}/`);
+    if (!post) throw new Error(`找不到旧文章 /posts/${slug}/ 对应的公开文章`);
+    return { params: { slug }, props: { articleTitle: post.data.title, destination: postHref(post) } };
+  });
+}
+
+const { articleTitle, destination } = Astro.props;
+---
+
+<Layout title={articleTitle} description={`旧版文章入口：${articleTitle}`} canonicalPath={destination} noindex>
+  <section class="container page-hero">
+    <p class="eyebrow">旧版文章</p>
+    <h1 class="page-title">{articleTitle}</h1>
+    <p class="lede">文章仍在，只是换了地址。</p>
+    <a class="button primary" id="legacy-article-target" href={destination}>继续阅读全文</a>
+  </section>
+  <script is:inline slot="scripts">
+    // GitHub Pages 仅提供静态文件；保留读者收藏的正文锚点，不传递查询参数。
+    const articleLink = document.getElementById('legacy-article-target');
+    if (articleLink instanceof HTMLAnchorElement && articleLink.origin === location.origin) {
+      location.replace(articleLink.pathname + location.hash);
+    }
+  </script>
+</Layout>

@@ -31,7 +31,7 @@
 //      竖图猜成横图还会把下面整段推到更远。
 //
 // 所以这是一个**已知且已量化**的缺口，不是被忽略的缺口：
-// `check-assets` 会统计它、并在数量增长时失败，见 scripts/check-assets.mjs。
+// `check-assets` 会统计它、并在数量增长时失败，见 scripts/checks/check-assets.mjs。
 // 真正的解法是把这些图收进本地媒体库（MEDIA-001 已备好那层），
 // 但那要改写文章里的 URL，需要作者自己决定。
 
