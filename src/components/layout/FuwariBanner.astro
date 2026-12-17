@@ -38,6 +38,10 @@ const home = Astro.url.pathname === '/';
     height: max(15rem, 65svh);
   }
 
+  @media (max-width: 640px) {
+    .fuwari-banner.home { height: max(12rem, 48svh); }
+  }
+
   .fuwari-banner img {
     width: 100%;
     height: 100%;

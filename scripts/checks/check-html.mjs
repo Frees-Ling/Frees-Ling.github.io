@@ -119,6 +119,56 @@ for (const file of files) {
   }
 }
 
+const pageSize = 8;
+const feedPages = Math.max(1, Math.ceil(articleDates.size / pageSize));
+
+// 首次访问的入口不能只存在于页脚，且两个推荐链接必须能打开。
+const homepage = htmlByPath.get('index.html')?.html ?? '';
+const mastheadNav =
+  /<nav\b[^>]*\bid="site-nav"[^>]*>([\s\S]*?)<\/nav>/.exec(homepage)?.[1] ?? '';
+if (!/<a\b[^>]*\bhref="\/projects\/"[^>]*>\s*作品\s*<\/a>/.test(mastheadNav)) {
+  violations.push('index.html  主导航缺少作品入口');
+}
+const firstVisit =
+  /<section\b[^>]*\bdata-first-visit(?=[\s=>])[^>]*>([\s\S]*?)<\/section>/.exec(
+    homepage,
+  )?.[1] ?? '';
+const projectsPage = htmlByPath.get(join('projects', 'index.html'))?.html ?? '';
+if (
+  !firstVisit.includes('href="/projects/#featured-projects"') ||
+  !projectsPage.includes('id="featured-projects"') ||
+  !firstVisit.includes('href="/blog/new-way-to-ubuntu/"') ||
+  !articleDates.has(`${siteUrl}/blog/new-way-to-ubuntu/`)
+) {
+  violations.push('index.html  首次来访的推荐链接或目标缺失');
+}
+const featured = [
+  ...projectsPage.matchAll(/\bdata-featured-project="([^"]+)"/g),
+];
+if (featured.length !== 3 || new Set(featured.map(([, id]) => id)).size !== 3) {
+  violations.push('projects/index.html  应有三项互不重复的代表作品');
+}
+for (const slug of ['about', 'friends']) {
+  const path = join(slug, 'index.html');
+  const html = htmlByPath.get(path)?.html ?? '';
+  const headings = [...html.matchAll(/<h1\b([^>]*)>\s*([^<]+?)\s*<\/h1>/g)];
+  if (
+    headings.length !== 1 ||
+    /(?:hidden|sr-only|visually-hidden)/.test(headings[0][1])
+  ) {
+    violations.push(`${path}  应有一个可见的页面标题`);
+  }
+}
+for (let page = 2; page <= feedPages; page++) {
+  if (
+    /\bdata-first-visit(?:[\s=>])/.test(
+      htmlByPath.get(join(String(page), 'index.html'))?.html ?? '',
+    )
+  ) {
+    violations.push(`${page}/index.html  首次来访卡仅应在首页出现`);
+  }
+}
+
 // 从真实的 v2 归档读取旧书签；不预设文章数量。每个旧路径必须指向
 // 一个实际构建的公开文章，且不能重复入索引或在关闭 JS 时断链。
 const archivedPosts = join(ROOT, 'public', 'history', 'v2', 'posts');
@@ -154,8 +204,6 @@ for (const name of readdirSync(DIST).filter((file) =>
 }
 
 // v2 首页就是第一张列表，不另生成 /1/。每页八篇，末页例外。
-const pageSize = 8;
-const feedPages = Math.max(1, Math.ceil(articleDates.size / pageSize));
 const feedHref = (number) => (number === 1 ? '/' : `/${number}/`);
 const feedArticles = new Set();
 let previousDate = Number.POSITIVE_INFINITY;

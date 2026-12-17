@@ -25,7 +25,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { projects } from '../../src/data/site.ts';
+import { projects } from '../../src/data/projects.ts';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const BLOG = join(ROOT, 'dist/blog');

@@ -1,0 +1,39 @@
+<section class="first-visit" data-first-visit aria-labelledby="first-visit-title">
+  <h2 id="first-visit-title">第一次来？</h2>
+  <p>你好，我是凛风。这里记录我做过的工具、修过的问题，和还在学的东西。</p>
+  <ul>
+    <li><a href="/projects/#featured-projects">看代表作品 <span aria-hidden="true">→</span></a></li>
+    <li><a href="/blog/new-way-to-ubuntu/">读一篇实战：SSH 连接 Ubuntu <span aria-hidden="true">→</span></a></li>
+  </ul>
+</section>
+
+<style>
+  .first-visit {
+    margin-bottom: 16px;
+    padding: 20px 24px;
+    color: var(--text-90);
+    background: var(--card-bg);
+    border-radius: var(--radius-large);
+  }
+  h2 { margin: 0; font-size: 1.125rem; line-height: 1.4; }
+  p { margin: 4px 0 12px; color: var(--text-50); font-size: 0.9375rem; }
+  ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    background: var(--btn-regular-bg);
+    color: var(--btn-regular-text);
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  a:hover { background: var(--btn-regular-bg-hover); }
+  @media (max-width: 640px) {
+    .first-visit { padding: 16px; }
+    p { font-size: 0.875rem; }
+  }
+</style>

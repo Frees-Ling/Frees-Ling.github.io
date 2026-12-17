@@ -1,9 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { Content } from '../content/friends.md';
+const title = '朋友们';
 ---
-<Layout title="朋友们" description="Frees Blog 友链申请说明：网站名称、地址、一句话介绍与头像链接，以及留言板联系入口。">
+<Layout title={title} description="Frees Blog 友链申请说明：网站名称、地址、一句话介绍与头像链接，以及留言板联系入口。">
   <div class="container section prose">
+    <h1>{title}</h1>
     <Content />
     <h2>交换友链</h2><p>请在留言中留下网站名称、地址、一句话介绍和头像链接。我会亲自访问后再加入这里。</p><p>本站信息：<strong>Frees Blog</strong> · <a href="https://frees-ling.dev">https://frees-ling.dev</a></p><a class="button" href="/guestbook/">在留言板打个招呼</a>
   </div>
