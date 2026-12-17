@@ -1,5 +1,5 @@
 ---
-import { nav, site } from '../data/site';
+import { nav, site } from '../../data/site';
 const path = Astro.url.pathname;
 const isActive = (href: string) =>
   href === '/' ? path === '/' || /^\/\d+\/$/.test(path) : path.startsWith(href);

@@ -2,7 +2,7 @@
  *
  * 这是文章渲染的**唯一样式责任方**：正文区内所有元素的外观都在这里，
  * 页面级的 `.astro` 样式只管正文之外的东西（页头、目录、上下篇导航）。
- * 契约见 docs/article-renderer.md —— 改这里之前先读它。
+ * 契约见 docs/site/article-renderer.md —— 改这里之前先读它。
  *
  * 覆盖范围来自对 17 篇产出 HTML 的实际清点：61 种元素，
  * 其中 transformer 一篇独占 59 种（543 个 h2、546 个 hr、全套 KaTeX 节点），
@@ -131,4 +131,82 @@
 .prose .katex-display:focus-visible {
   outline: 2px solid var(--accent-text);
   outline-offset: 2px;
+}
+
+/*
+ * Fuwari 正文节奏：官方模板使用 prose-base，并以 16px（桌面）或 14px
+ * （窄屏）作为基准；代码块采用 7/8 倍字号和 1.5 倍基准行高。
+ * 只缩放正文与 Studio 预览，不缩放全站导航和其它 .prose 说明页。
+ */
+.prose[data-prose-fuwari] {
+  --fuwari-prose-unit: 1rem;
+  font-size: var(--fuwari-prose-unit);
+  line-height: 1.75;
+}
+
+@media (max-width: 640px) {
+  .prose[data-prose-fuwari] {
+    --fuwari-prose-unit: 0.875rem;
+  }
+}
+
+[data-prose-fuwari] h2 {
+  font-size: 1.5em;
+  font-weight: 700;
+  line-height: 1.333333;
+  margin-block: 2em 1em;
+}
+
+[data-prose-fuwari] h3 {
+  font-size: 1.25em;
+  line-height: 1.6;
+  margin-block: 1.6em 0.6em;
+}
+
+[data-prose-fuwari] h4,
+[data-prose-fuwari] h5 {
+  font-size: 1em;
+  line-height: 1.5;
+  margin-block: 1.5em 0.5em;
+}
+
+[data-prose-fuwari] blockquote {
+  font-size: 1em;
+  margin-block: 1.6em;
+  padding: 0 0 0 1.25em;
+}
+
+[data-prose-fuwari] img {
+  margin-block: 2em;
+}
+
+[data-prose-fuwari] pre,
+[data-prose-fuwari] code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+[data-prose-fuwari] pre {
+  margin-block: var(--fuwari-prose-unit);
+  padding: var(--fuwari-prose-unit);
+  line-height: calc(var(--fuwari-prose-unit) * 1.5);
+  border-radius: 0.75rem;
+}
+
+[data-prose-fuwari] pre code {
+  font: inherit;
+}
+
+[data-prose-fuwari] code:not(pre code) {
+  font-size: 0.875em;
+  font-weight: 600;
+}
+
+[data-prose-fuwari] table {
+  font-size: 0.875em;
+  line-height: calc(var(--fuwari-prose-unit) * 1.5);
+}
+
+[data-prose-fuwari] .katex-display {
+  margin-block: 1em;
 }

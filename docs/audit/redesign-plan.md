@@ -3,7 +3,7 @@
 > 本文是公共站 FIELD LOG 视觉重设计的专项子计划。平台级阶段、Studio、Knowledge、存储与恢复计划见
 > `docs/execution/MASTER_PLAN.md`；当前真实状态见 `docs/execution/STATE.md`。
 
-概念见 `design-system.md`，结构见 `information-architecture.md`，
+概念见 `docs/site/design-system.md`，结构见 `docs/site/information-architecture.md`，
 现状见 `design-audit.md`，进度见 `redesign-progress.md`。
 
 **核心约束**：始终保持构建绿色；不破坏现有 URL；不 deploy；
@@ -67,7 +67,7 @@ npm run shot -- --label <阶段>
 - `search.astro` 把 `<link rel="stylesheet">` 与 `<script>` 移进 slot
   （当前它们渲染在 `</html>` 之外，是无效 HTML）
 - `theme-color` 换成 media-scoped 双 meta（零 JS、随主题自动切换）
-- 新增 `scripts/check-html.mjs`：断言每个 `dist/**/index.html` 里
+- 新增 `scripts/checks/check-html.mjs`：断言每个 `dist/**/index.html` 里
   `</html>` 是最后一个非空白内容
 
 **验收**：五项 + `check-html` + 截图**逐像素一致**。
@@ -98,7 +98,7 @@ npm run shot -- --label <阶段>
 - ⚠️ **同步改 `biome.json`**：`"includes": ["src/styles/global.css"]`
   → `["src/styles/**/*.css"]`。不改的话 reduced-motion 的 `!important`
   会触发 `noImportantStyles`，`npm run lint` 直接红
-- **上线 `scripts/check-tokens.mjs` + `npm run check:tokens`**
+- **上线 `scripts/checks/check-tokens.mjs` + `npm run check:tokens`**
 
 ### `check-tokens.mjs` 的四项检查
 
@@ -179,7 +179,7 @@ npm run shot -- --label <阶段>
 ## P7 — 五区导航与栏目落地
 
 - 导航改 INDEX / WORK / NOTES / ARCHIVE / ABOUT + GITHUB
-- **URL 全部保留**（见 `information-architecture.md` §2）
+- **URL 全部保留**（见 `docs/site/information-architecture.md` §2）
 - `notes.astro` / `research.astro` 改为数据驱动
 - 启用 `featured` / `updated` / `lang`，新增可选 `section` / `summary`
 - 新增 `scripts/check-links.mjs`：对旧 URL 清单断言 `dist/<path>/index.html` 存在

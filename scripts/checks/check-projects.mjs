@@ -19,15 +19,15 @@
 // 而把网络请求塞进构建闸门会让「能不能发版」取决于 GitHub 那一刻的可用性。
 // 可达性检查是**单独的可选命令**：`npm run check:links`。
 //
-// 用法（需先 build）：node scripts/check-projects.mjs
+// 用法（需先 build）：node scripts/checks/check-projects.mjs
 
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { projects } from '../src/data/site.ts';
+import { projects } from '../../src/data/site.ts';
 
-const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const BLOG = join(ROOT, 'dist/blog');
 
 if (!existsSync(BLOG)) {

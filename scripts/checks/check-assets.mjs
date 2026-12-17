@@ -13,15 +13,15 @@
 //   ③ 字体不许外链，且只许出现 KaTeX 那一族（正文用系统栈）
 //   ④ OG 图存在、尺寸合规、且与母版哈希一致（母版换过却没重新生成）
 //
-// 用法（需先 build）：node scripts/check-assets.mjs
+// 用法（需先 build）：node scripts/checks/check-assets.mjs
 
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { extname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { ogIsStale, OG_WIDTH, OG_HEIGHT } from './build-og.mjs';
+import { ogIsStale, OG_WIDTH, OG_HEIGHT } from '../assets/build-og.mjs';
 
-const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const DIST = join(ROOT, 'dist');
 
 // history/ 是只读旧站快照，pagefind 是搜索索引（不是图片）。
@@ -315,7 +315,7 @@ if (!existsSync(ogPath)) {
 }
 if (ogIsStale()) {
   problems.push(
-    'OG 图与当前母版不一致 —— 跑 node scripts/build-og.mjs 重新生成',
+    'OG 图与当前母版不一致 —— 跑 node scripts/assets/build-og.mjs 重新生成',
   );
 }
 

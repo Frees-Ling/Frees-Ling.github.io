@@ -58,7 +58,7 @@ PR121 精确候选625b439已获所有者独立批准并合并为e4c22e692dedefff
 
 Frees Blog 独立GA4资源562903338、网站流16285933099（G-005T1QD6Z3）已建立，增强型衡量已关闭并读回。所有者专项批准后，根域Search Console关联已提交，Google列表回读“已成功建立关联”。当前生产没有博客GA4 SDK，真实事件尚未验收。
 
-本次仅开发自愿统计候选：同意前不加载Google标签，广告始终拒绝；支持拒绝、撤回、跨标签同步和180天到期，去除页面查询/片段并仅保留来源域名。13项定向单元测试通过；完整质量和隔离SDK浏览器契约待GitHub Actions。后者不是Google真实收数验收。新候选尚未批准生产发布，不包含广告启用或AdSense复审。详见[GA4候选说明](../ga4-blog-readiness-20261106.md)。下方保留历史记录。
+本次仅开发自愿统计候选：同意前不加载Google标签，广告始终拒绝；支持拒绝、撤回、跨标签同步和180天到期，去除页面查询/片段并仅保留来源域名。13项定向单元测试通过；完整质量和隔离SDK浏览器契约待GitHub Actions。后者不是Google真实收数验收。新候选尚未批准生产发布，不包含广告启用或AdSense复审。详见[GA4候选说明](../audit/ga4-blog-readiness-20261106.md)。下方保留历史记录。
 
 ---
 
@@ -106,7 +106,7 @@ b7c4f41的Quality 42167193142通过，Visual 42167232635的浏览器质量通过
 
 当前实际分支 `gemini/blog-consent-ads-hardening-20261018`，审查起点6c48c35。下方9月历史记录保留，不能当作当前分支/验收状态。
 
-所有者授权该目录参与Hub/根域AdSense低价值内容整改。当前本地候选：移除无条件广告SDK（保留验证meta/ads.txt）、自制授权弹窗改为原生隐私说明、补隐私与Hub入口、文章原始日期/作者结构化数据、搜索/404索引排除。17篇原始Markdown及历史归档未改。完整状态见[专项报告](../adsense-remediation-20261103.md)。所有者已单独批准推送当前开发分支、创建PR与云端检查；未批准生产发布。
+所有者授权该目录参与Hub/根域AdSense低价值内容整改。当前本地候选：移除无条件广告SDK（保留验证meta/ads.txt）、自制授权弹窗改为原生隐私说明、补隐私与Hub入口、文章原始日期/作者结构化数据、搜索/404索引排除。17篇原始Markdown及历史归档未改。完整状态见[专项报告](../audit/adsense-remediation-20261103.md)。所有者已单独批准推送当前开发分支、创建PR与云端检查；未批准生产发布。
 
 轻量格式/语法、token与内容契约检查已执行；token/内容存在基线警告，未称零诊断。Biome因缺少本机cli-darwin-arm64模块失败，未安装依赖绕过。完整质量/浏览器/构建NOT_RUN，按所有者Local-Lite+Remote-Heavy要求由已获批准的开发分支PR在GitHub验证。
 
@@ -140,8 +140,8 @@ W1 收口 → W2 — Article Renderer
 - 站点 chrome 已是 FIELD LOG 语言：masthead + colophon，无圆形徽章 / 光晕 / 胶囊。
 - 首页已按 Identity → Work → Writing → Notes → Signal 重构（WEB-007 DONE），首屏可答 Who/What/Why。
 - 列表已收敛为单一编排器 PostList，栏目由 `src/data/sections.ts` 驱动，无硬编码白名单（WEB-008 DONE）。
-- 文章渲染器契约已确立（RENDER-001 DONE），见 `docs/article-renderer.md`。
-- Transformer 分章设计已定（RENDER-002 DONE），见 `docs/transformer-chaptering.md`：
+- 文章渲染器契约已确立（RENDER-001 DONE），见 `docs/site/article-renderer.md`。
+- Transformer 分章设计已定（RENDER-002 DONE），见 `docs/site/transformer-chaptering.md`：
   采用**页内分章**（不拆 URL）；实测结构为 109 h1 / 471 h2 / 71 h3（修正了 RENDER-001
   按源码 grep 得出的错误数字）。内容覆盖率闸门 `npm run check:coverage` 已可用。
 - 页内分章已落地（RENDER-003 DONE）：正文标题在渲染期下移，页面标题成为唯一 h1
@@ -198,7 +198,7 @@ W1 收口 → W2 — Article Renderer
   （ok/missing/locked/denied/empty/unavailable/unset），每条都说明下一步做什么；
   描述状态**不读值**。三面扫描 `npm run verify:secrets` 覆盖磁盘/浏览器/仓库，
   且敏感性经过植入验证。
-- Owner 认证威胁模型已定（SEC-002 DONE，`docs/security-threat-model.md`）：
+- Owner 认证威胁模型已定（SEC-002 DONE，`docs/security/security-threat-model.md`）：
   **不做公网 Owner mode**；本地场景下成立的两条威胁（DNS rebinding、猜令牌）
   已修并测。会话无细粒度撤销，撤销手段是轮换令牌后重启。
 - 任务清单本身纳入闸门（`npm run check:tasks`）：查重复条目、悬空依赖、依赖成环。
@@ -227,7 +227,7 @@ W1 收口 → W2 — Article Renderer
   可选内容字段 + `src/utils/knowledge.mjs` 的反链索引 + 文章页「知识坐标」。
   全部来自人工声明，不做标签推断（ADR-019）。悬空引用是 error。
   **三个字段目前全为空** —— 填充是内容决策，不是工程任务。
-- 长期记忆服务已建立（MEM-001 DONE，`docs/memory-service.md`）：三层分离、
+- 长期记忆服务已建立（MEM-001 DONE，`docs/studio/memory-service.md`）：三层分离、
   追加式纠正、去重与冲突标记、可见性、自动提取开关。31 项测试。
 - Studio 的 WebDAV 集成尚未接进界面（当前只有 CLI 路径）；
   Collection 与灾备恢复 UI 尚未实现。

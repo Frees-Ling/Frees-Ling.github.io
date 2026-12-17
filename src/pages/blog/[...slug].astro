@@ -1,8 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import Comments from '../../components/Comments.astro';
-import SeeAlso from '../../components/SeeAlso.astro';
+import Comments from '../../components/blog/Comments.astro';
+import SeeAlso from '../../components/blog/SeeAlso.astro';
 import { byNewest, formatDate, normalizeCategory, normalizeTags, postHref, readingMinutes } from '../../utils/posts';
 import { buildRelations, getRelated } from '../../utils/relations';
 import { buildToc } from '../../utils/toc';
@@ -74,7 +74,7 @@ const knowledge = buildKnowledge(allPosts).get(post.id);
             )}</nav>
           : <nav>{toc.flat.map((heading) => <a class={`depth-${heading.depth}`} href={`#${heading.slug}`}>{heading.text}</a>)}</nav>}
       </aside>
-      <div class="article-main"><div class="prose"><Content /></div>
+      <div class="article-main"><div class="prose" data-prose-fuwari><Content /></div>
         {knowledge && (knowledge.sources.length > 0 || knowledge.prerequisites.length > 0 || knowledge.related.length > 0 || knowledge.backlinks.length > 0) && (
           <section class="knowledge" aria-label="知识坐标">
             {knowledge.prerequisites.length > 0 && (

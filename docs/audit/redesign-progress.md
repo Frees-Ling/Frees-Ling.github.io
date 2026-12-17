@@ -1,6 +1,6 @@
 # FREES / FIELD LOG —— 重设计进度
 
-> 每完成一个阶段更新本文件。完整方案见 `docs/redesign-plan.md`。
+> 每完成一个阶段更新本文件。完整方案见 `docs/audit/redesign-plan.md`。
 
 **当前阶段：WEB-008 — 列表与栏目数据化**
 
@@ -309,7 +309,7 @@ axe-core 报 **37 处对比度失败**，全部在 light 主题 —— 这**实�
 
 ### 实测发现：问题比预想的广
 
-新增的 `scripts/check-html.mjs` 立刻发现**问题不止 `/search/`**：
+新增的 `scripts/checks/check-html.mjs` 立刻发现**问题不止 `/search/`**：
 
 | 文件 | `</html>` 之后的残留 |
 | --- | --- |
@@ -475,7 +475,7 @@ Protocol error (Page.captureScreenshot): Page is too large.
   `variant`(card/row/index) × `density` × `lead` 三个正交维度表达。
 - 新增 `src/utils/posts-query.ts` 取数层与 `src/data/sections.ts` 栏目定义；
   删除 `notes.astro` 的文章 id 白名单与 `research.astro` 的标签白名单 + `.slice(0,4)`。
-- 新增 `scripts/check-content.mjs`（`npm run check:content`），
+- 新增 `scripts/checks/check-content.mjs`（`npm run check:content`），
   校验人工 frontmatter 字段：`section` 合法性、`updated >= published`、
   `sections.ts` 中标签的真实存在性。
 - `SUBSTANCE_MIN = 600` 实现空内容诚实降权：排到末尾并标注「短记录」，不隐藏。

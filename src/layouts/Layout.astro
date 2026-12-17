@@ -1,9 +1,9 @@
 ---
-import FuwariBanner from '../components/FuwariBanner.astro';
-import FuwariSidebar from '../components/FuwariSidebar.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import AnalyticsPreferences from '../components/AnalyticsPreferences.astro';
+import FuwariBanner from '../components/layout/FuwariBanner.astro';
+import FuwariSidebar from '../components/layout/FuwariSidebar.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import AnalyticsPreferences from '../components/layout/AnalyticsPreferences.astro';
 import { site } from '../data/site';
 import '../styles/tokens.css';
 import '../styles/base.css';
@@ -27,7 +27,7 @@ interface Props {
 //
 // 这两者要求相反：展示图要带内容哈希、要多档 srcset、产物最好是 WebP；
 // 而 og:image 必须是一个**不带哈希的固定绝对 URL**，且得是社交平台
-// 都认的 JPEG。用同一张图会同时踩中三条（见 scripts/build-og.mjs）。
+// 都认的 JPEG。用同一张图会同时踩中三条（见 scripts/assets/build-og.mjs）。
 const {
   title,
   description = site.description,

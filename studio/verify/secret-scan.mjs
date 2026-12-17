@@ -7,7 +7,7 @@
 //
 //   ① 磁盘：库文件与整个数据目录的字节
 //   ② 浏览器：localStorage / sessionStorage / cookie / 渲染后的 DOM
-//   ③ 仓库：交给 scripts/check-secrets.mjs（它是独立的闸门，这里只调用）
+//   ③ 仓库：交给 scripts/checks/check-secrets.mjs（它是独立的闸门，这里只调用）
 //
 // 为什么用随机串而不是固定的假密钥：固定串可能碰巧出现在别处，
 // 于是断言「不含」会莫名失败；而更糟的是反过来 —— 断言「含」的时候
@@ -132,10 +132,14 @@ try {
   let repoClean = true;
   let repoNote = 'check-secrets 未报告问题';
   try {
-    execFileSync('node', [join(ROOT, 'scripts/check-secrets.mjs'), '--all'], {
-      cwd: ROOT,
-      stdio: 'pipe',
-    });
+    execFileSync(
+      'node',
+      [join(ROOT, 'scripts/checks/check-secrets.mjs'), '--all'],
+      {
+        cwd: ROOT,
+        stdio: 'pipe',
+      },
+    );
   } catch (error) {
     repoClean = false;
     // 只取首行：闸门输出刻意不回显匹配内容，这里也不该扩大它

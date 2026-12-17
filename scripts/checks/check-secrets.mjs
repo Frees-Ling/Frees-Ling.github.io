@@ -11,15 +11,15 @@
 // 一个用来防泄露的脚本，自己不能变成泄露渠道（终端、日志、截图都会被留存）。
 //
 // 用法：
-//   node scripts/check-secrets.mjs            # 检查将要提交的内容（staged）
-//   node scripts/check-secrets.mjs --all      # 检查全部已跟踪文件
-//   node scripts/check-secrets.mjs --history  # 额外扫描全部历史（慢，按需）
+//   node scripts/checks/check-secrets.mjs            # 检查将要提交的内容（staged）
+//   node scripts/checks/check-secrets.mjs --all      # 检查全部已跟踪文件
+//   node scripts/checks/check-secrets.mjs --history  # 额外扫描全部历史（慢，按需）
 
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 
 // ---------- ① 路径黑名单 ----------
 // 密钥、私钥、数据库、备份 —— 这些是「无论在不在版本库里都不该被提交」的类别

@@ -1,6 +1,6 @@
 // 知识库存储层的读写接口。
 //
-// 设计约束（来自 docs/knowledge-base.md 的三层模型）：
+// 设计约束（来自 docs/studio/knowledge-base.md 的三层模型）：
 //   · 原始档案只增不改 —— 它是底档，摘要不得替代它
 //   · 长期记忆必须经人工审核才能从 pending 升为 approved
 //   · AI 起草的内容带 origin='ai_draft' 进入，不自动等同于事实

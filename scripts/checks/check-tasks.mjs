@@ -1,7 +1,7 @@
 // 任务清单闸门。
 //
-//   node scripts/check-tasks.mjs           检查
-//   node scripts/check-tasks.mjs --ready   顺便列出可开工的任务
+//   node scripts/checks/check-tasks.mjs           检查
+//   node scripts/checks/check-tasks.mjs --ready   顺便列出可开工的任务
 //
 // ── 为什么需要它 ──
 //
@@ -20,7 +20,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const FILE = `${ROOT}docs/execution/TASKS.md`;
 
 const VALID_STATUS = ['DONE', 'ACTIVE', 'READY', 'BACKLOG'];

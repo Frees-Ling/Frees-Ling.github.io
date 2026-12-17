@@ -1,7 +1,7 @@
 ---
 import type { Page, GetStaticPaths } from 'astro';
 import Layout from '../layouts/Layout.astro';
-import V2PostList, { POSTS_PER_PAGE } from '../components/V2PostList.astro';
+import ArticleFeed, { POSTS_PER_PAGE } from '../components/blog/ArticleFeed.astro';
 import { getAllPosts } from '../utils/posts-query';
 import type { Post } from '../utils/posts';
 
@@ -16,5 +16,5 @@ interface Props {
 const { page } = Astro.props;
 ---
 <Layout feed={true} title={`文章 · 第 ${page.currentPage} 页`}>
-  <V2PostList posts={page.data} current={page.currentPage} total={page.lastPage} />
+  <ArticleFeed posts={page.data} current={page.currentPage} total={page.lastPage} />
 </Layout>

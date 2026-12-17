@@ -115,7 +115,7 @@ export function getRelated(
  *
  * 真正成立的事实是「语料覆盖了哪些主题、每个主题有几篇」——
  * 这才是可用的知识导航，而且不需要假装存在一张网。
- * 参见 `docs/visual-direction.md` 关于关系图何时才成立的扩展条件。
+ * 参见 `docs/site/visual-direction.md` 关于关系图何时才成立的扩展条件。
  */
 export function buildTopicOverview(posts: Post[]): Topic[] {
   const byTopic = new Map<string, Post[]>();

@@ -150,7 +150,7 @@ function setPreviewDoc(bodyHtml) {
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/prose.css">
 <style>body{margin:0;background:var(--canvas)}</style>
-</head><body><div class="prose">${bodyHtml}</div></body></html>`;
+</head><body><div class="prose" data-prose-fuwari>${bodyHtml}</div></body></html>`;
 }
 
 function escapeHtml(text) {

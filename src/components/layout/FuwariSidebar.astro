@@ -1,9 +1,9 @@
 ---
 import { Image } from 'astro:assets';
-import avatar from '../assets/avatar.jpg';
-import { site, socials } from '../data/site';
-import { normalizeCategory } from '../utils/posts';
-import { getAllPosts, getAllTags } from '../utils/posts-query';
+import avatar from '../../assets/avatar.jpg';
+import { site, socials } from '../../data/site';
+import { normalizeCategory } from '../../utils/posts';
+import { getAllPosts, getAllTags } from '../../utils/posts-query';
 
 const posts = await getAllPosts();
 const categories = new Map<string, number>();

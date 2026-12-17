@@ -17,14 +17,14 @@
 //   Linux  ：unshare -rn（需要 CAP_SYS_ADMIN 或 user namespace）
 //   都不可用：**明确报「跳过」并返回非零以外的码**，不假装通过。
 //
-// 用法：node scripts/check-offline-build.mjs
+// 用法：node scripts/checks/check-offline-build.mjs
 
 import { spawnSync } from 'node:child_process';
 import { rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 
-const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 
 /** 运行时目录。断网构建必须是**从零**的，不能拿上一轮的缓存糊过去。 */
 const CLEAR = ['dist', 'node_modules/.astro'];

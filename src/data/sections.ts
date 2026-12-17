@@ -8,7 +8,7 @@
  *
  * 现在的归属规则有两条，按优先级：
  *   ① 文章 frontmatter 显式写 `section: <id>` —— **人工字段优先**，
- *      作者意图覆盖一切推断。写错的值由 `scripts/check-content.mjs` 拦下。
+ *      作者意图覆盖一切推断。写错的值由 `scripts/checks/check-content.mjs` 拦下。
  *   ② 否则按 `categories` / `tags` 推断。
  *
  * 新增文章只要带上对应标签就会自动出现，不需要改这个文件。

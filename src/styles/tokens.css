@@ -1,6 +1,6 @@
 /* FREES / 书房 —— 设计 token
  *
- * 全站唯一的颜色字面量所在地。规则由 scripts/check-tokens.mjs 强制：
+ * 全站唯一的颜色字面量所在地。规则由 scripts/checks/check-tokens.mjs 强制：
  *   ① 颜色字面量只允许出现在本文件
  *   ② var() 引用的 token 必须在这里定义过
  *   ③ 断点只能是下面记录的四个值之一

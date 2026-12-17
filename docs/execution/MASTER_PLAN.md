@@ -15,7 +15,7 @@
 - P5a 配色基座
 - P5c Site Chrome 已提交并**通过最终回归**（WEB-006 DONE）
 
-证据见 `docs/redesign-progress.md`。总计划不把这些阶段重新打开，除非回归测试发现问题。
+证据见 `docs/audit/redesign-progress.md`。总计划不把这些阶段重新打开，除非回归测试发现问题。
 
 ## 阶段路线
 

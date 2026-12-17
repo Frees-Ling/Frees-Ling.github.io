@@ -6,13 +6,13 @@
 //
 // 根因通常是 Layout 缺少 head/scripts 注入点，页面只能往组件外面写。
 //
-// 用法：node scripts/check-html.mjs
+// 用法：node scripts/checks/check-html.mjs
 
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const DIST = join(ROOT, 'dist');
 
 // history/ 是只读的旧站归档快照，不参与当前站点构建，也不该被修改

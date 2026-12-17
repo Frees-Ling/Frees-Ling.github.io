@@ -2,7 +2,7 @@
 
 日期：2026-09-17
 状态：审计完成，方案已定，**迁移本身尚未执行**
-上游：`docs/article-renderer.md`（RENDER-001）
+上游：`docs/site/article-renderer.md`（RENDER-001）
 
 本文是 `transformer` 这一篇的导航与分章真相源。它同时**修正了 RENDER-001
 里的两处数字** —— 那两处是量错了，不是后来变的。

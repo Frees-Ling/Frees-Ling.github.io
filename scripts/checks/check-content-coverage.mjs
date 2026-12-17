@@ -3,8 +3,8 @@
 // 用途：任何**会移动内容**的改动（分章、改 URL、换渲染器、升 Astro）之后，
 // 证明没有丢内容、没有丢锚点。
 //
-//   node scripts/check-content-coverage.mjs --write    记下当前基线
-//   node scripts/check-content-coverage.mjs            与基线比对
+//   node scripts/checks/check-content-coverage.mjs --write    记下当前基线
+//   node scripts/checks/check-content-coverage.mjs            与基线比对
 //
 // ── 为什么需要它 ──
 //
@@ -35,7 +35,7 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const DIST = join(ROOT, 'dist');
 const BLOG = join(DIST, 'blog');
 const MANIFEST = join(ROOT, 'docs/execution/content-manifest.json');
@@ -228,7 +228,7 @@ if (process.argv.includes('--write')) {
 
 if (!existsSync(MANIFEST)) {
   console.error(
-    `✗ 没有基线：${MANIFEST}\n  先跑 node scripts/check-content-coverage.mjs --write`,
+    `✗ 没有基线：${MANIFEST}\n  先跑 node scripts/checks/check-content-coverage.mjs --write`,
   );
   process.exit(1);
 }

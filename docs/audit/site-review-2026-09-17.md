@@ -126,7 +126,7 @@
 `noreferrer` 在现代浏览器里蕴含 `noopener`，但显式写出两者是明确要求，
 也让审计规则可机械检查。当前站全部合规；`dist/history/` 的旧站归档**未改动**。
 
-### 3. 新增 `scripts/check-projects.mjs`（`npm run check:projects`）
+### 3. 新增 `scripts/checks/check-projects.mjs`（`npm run check:projects`）
 
 三类断言，**已做突变验证**（改坏 slug、把地址换成 `#`，两条都会红）：
 

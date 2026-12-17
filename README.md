@@ -15,6 +15,8 @@ Frees Ling 的个人数字花园、公开作品档案与本地优先创作工具
 
 主站沿用 Astro 7 与根目录 npm 锁文件，移植自历史提交 `6f1cc10` 中的
 `archives/sites/Frees-Blog`（[Fuwari 许可](docs/licenses/Fuwari.txt)）。
+排版对照了 [Fuwari 原模板](https://github.com/saicaca/fuwari/tree/6d39b0d) 与历史第二版快照，
+不引入旧模板的依赖或运行时代码。
 首页按发布时间每页 8 篇，`/archive/` 保留标签与分类查询。旧地址 `/posts/<slug>/`
 跳转至同文 `/blog/<slug>/`，保留章节锚点。无需安装旧工程或启动旧后端。
 
@@ -35,6 +37,21 @@ Frees Ling 的个人数字花园、公开作品档案与本地优先创作工具
 目前公共站、文章渲染、全文搜索、响应式图片和 Studio 的核心数据层已经有真实实现；外部集成、
 公开媒体派生物、完整恢复与部分研究流程仍在持续建设。不要从 README 猜测进度，最新证据以
 [STATE](docs/execution/STATE.md)、[TASKS](docs/execution/TASKS.md) 和当前测试结果为准。
+
+## 项目目录
+
+| 位置 | 内容 |
+| --- | --- |
+| `src/pages/` | Astro 页面和公开路由；文章原稿在 `src/content/posts/` |
+| `src/components/` | `layout/` 站点外壳、`blog/` 文章与列表、`widgets/` 独立功能 |
+| `src/styles/` | 主题变量、基础布局与统一正文排版 |
+| `studio/` | 只在本机运行的编辑、知识库与备份应用 |
+| `scripts/` | `checks/` 质量验证、`assets/` 资源生成、`visual/` 浏览器验证、自动化 |
+| `docs/` | [文档索引](docs/README.md)，含架构、站点、Studio、安全和历史审计 |
+| `public/` | 固定 URL 的资源和历史快照；不要按源码目录移动 |
+| `archives/` | 历史源码与快照的定位说明；旧源码保留在 Git 历史 |
+
+本地依赖、构建、缓存和浏览器测试结果均不会提交。构建与检查的 `npm run` 命令未更名。
 
 ## 核心能力
 
@@ -97,7 +114,7 @@ npm run studio -- start
 ```
 
 Studio 默认只绑定回环地址。配置、凭证、备份和恢复方式请先阅读
-[安全与凭证卫生](docs/security.md)和[知识库说明](docs/knowledge-base.md)，不要把真实密钥写入命令、
+[安全与凭证卫生](docs/security/security.md)和[知识库说明](docs/studio/knowledge-base.md)，不要把真实密钥写入命令、
 仓库、测试夹具或浏览器存储。
 
 ## 开发与验收

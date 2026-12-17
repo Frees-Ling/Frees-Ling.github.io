@@ -16,14 +16,14 @@
 // 会在 12 个文件里静默失效，只有逐个看页面才能发现。
 //
 // 用法：
-//   node scripts/check-tokens.mjs            # 迁移期：颜色只警告
-//   node scripts/check-tokens.mjs --strict   # 清理完成后：颜色也报错
+//   node scripts/checks/check-tokens.mjs            # 迁移期：颜色只警告
+//   node scripts/checks/check-tokens.mjs --strict   # 清理完成后：颜色也报错
 
 import { readFileSync, readdirSync } from 'node:fs';
 import { extname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const SRC = join(ROOT, 'src');
 const TOKENS_FILE = 'src/styles/tokens.css';
 const STRICT = process.argv.includes('--strict');

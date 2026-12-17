@@ -1,6 +1,6 @@
 // 预览与发布的一致性闸门（EDITOR-001）。
 //
-//   node scripts/check-preview-parity.mjs
+//   node scripts/checks/check-preview-parity.mjs
 //
 // ── 它保证什么 ──
 //
@@ -30,9 +30,9 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-import { renderMarkdown } from '../src/utils/markdown-pipeline.mjs';
+import { renderMarkdown } from '../../src/utils/markdown-pipeline.mjs';
 
-const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const POSTS = `${ROOT}src/content/posts`;
 const BLOG = `${ROOT}dist/blog`;
 
