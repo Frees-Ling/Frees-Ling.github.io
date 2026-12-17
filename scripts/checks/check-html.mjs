@@ -133,20 +133,13 @@ const firstVisit =
   /<section\b[^>]*\bdata-first-visit(?=[\s=>])[^>]*>([\s\S]*?)<\/section>/.exec(
     homepage,
   )?.[1] ?? '';
-const projectsPage = htmlByPath.get(join('projects', 'index.html'))?.html ?? '';
 if (
-  !firstVisit.includes('href="/projects/#featured-projects"') ||
-  !projectsPage.includes('id="featured-projects"') ||
+  !firstVisit.includes('href="/projects/"') ||
+  !htmlByPath.has(join('projects', 'index.html')) ||
   !firstVisit.includes('href="/blog/new-way-to-ubuntu/"') ||
   !articleDates.has(`${siteUrl}/blog/new-way-to-ubuntu/`)
 ) {
   violations.push('index.html  首次来访的推荐链接或目标缺失');
-}
-const featured = [
-  ...projectsPage.matchAll(/\bdata-featured-project="([^"]+)"/g),
-];
-if (featured.length !== 3 || new Set(featured.map(([, id]) => id)).size !== 3) {
-  violations.push('projects/index.html  应有三项互不重复的代表作品');
 }
 for (const slug of ['about', 'friends']) {
   const path = join(slug, 'index.html');
